@@ -59,17 +59,15 @@ document.querySelectorAll("details[data-side]").forEach(detail => {
   });
 });
 
-document.querySelectorAll("[data-open]").forEach(button => {
-  const dialog = document.getElementById(button.dataset.open);
-  button.onclick = () => dialog.showModal();
-  dialog.querySelector(".close").onclick = () => dialog.close();
-  dialog.onclick = event => {
-    if (event.target === dialog && event.clientY < dialog.getBoundingClientRect().top) dialog.close();
-  };
-});
-
 const reply = $("#reply");
-const guest = $("#guest form");
+const guest = $("#guest");
+const guestMessage = guest.elements.message;
+function updateGuestCount() {
+  $("#guest-count").textContent = guestMessage.value.length + " / " + guestMessage.maxLength;
+}
+guestMessage.addEventListener("input", updateGuestCount);
+updateGuestCount();
+
 const count = reply.elements.count;
 function updateCounter() {
   $("#less").disabled = count.valueAsNumber <= Number(count.min);
@@ -160,7 +158,7 @@ async function loadNotes() {
     if (!Array.isArray(result.notes)) throw new Error();
     notes = result.notes;
     renderNotes();
-    status.textContent = notes.length ? "" : "첫 축하 메시지를 남겨 주세요.";
+    status.textContent = notes.length ? "" : "아직 공개된 메시지가 없습니다.";
   } catch {
     status.textContent = "메시지를 불러오지 못했습니다. 다시 시도해 주세요.";
   } finally { $("#refresh").disabled = false; }
@@ -169,7 +167,7 @@ async function loadNotes() {
 let lastReply = readLocal(":reply");
 if (live) {
   $("#preview-note").hidden = true;
-  $("#guest > p").textContent = "두 사람이 확인한 뒤 이름과 메시지가 공개됩니다. 연락처 등 개인정보는 적지 말아 주세요.";
+  $("#guest-guide").textContent = "두 사람이 확인한 뒤 이름과 메시지가 공개됩니다.\n연락처 등 개인정보는 적지 말아 주세요.";
   $("#revise").hidden = !lastReply;
   $("#reply .action").textContent = "회신 전달하기";
   if (lastReply) $("#reply-status").textContent = "이미 회신하셨어요. 아래에서 수정할 수 있습니다.";
@@ -208,10 +206,13 @@ for (const form of [guest,reply]) {
   const isReply = form === reply;
   const button = form.querySelector(".action");
   const feedback = form.querySelector(".feedback");
-  const dialog = form.closest("dialog");
   let pendingId;
   let pendingMode;
-  if (!isReply) form.addEventListener("input", () => { pendingId = null; });
+  if (!isReply) form.addEventListener("input", () => {
+    pendingId = null;
+    feedback.textContent = "";
+    $("#guest-confirmation").textContent = "";
+  });
   form.onsubmit = async event => {
     event.preventDefault();
     if (button.disabled) return;
@@ -259,8 +260,8 @@ for (const form of [guest,reply]) {
         reply.scrollIntoView({block:"center"});
       } else {
         form.reset();
-        dialog.close();
-        notify(confirmation);
+        updateGuestCount();
+        $("#guest-confirmation").textContent = confirmation;
       }
     } catch (error) {
       feedback.textContent = !live ? "기기 저장소를 확인해 주세요." :

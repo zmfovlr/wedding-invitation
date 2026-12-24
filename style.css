@@ -67,7 +67,6 @@ h1 i {display:block;font:italic 400 12px/1.5 var(--italic);letter-spacing:.16px;
 [data-art=table] {bottom:-10%;right:-5%;width:36%}
 .rsvp {background-color:#702c3b;background-blend-mode:soft-light;background-size:100% auto;padding-block:72px}
 .action {background:var(--wine);color:var(--cream);letter-spacing:.24em;padding:13px 26px;margin-top:34px;font-size:13px}
-.write {font-size:12px;letter-spacing:.4em}
 details {border-bottom:1px solid var(--line);text-align:left}
 details:first-of-type {margin-top:42px}
 summary {padding:18px 0;list-style:none;color:var(--wine);letter-spacing:.1em}
@@ -92,10 +91,8 @@ h3 {color:var(--wine);margin-bottom:6px}
 .location details {margin-top:10px;border-top:1px solid var(--line);border-bottom:0}
 .location summary {padding:12px 0 4px;letter-spacing:.04em}
 .location details p {padding:8px 0 0}
-#notes {margin:40px 0 24px;min-height:108cqw;padding:36px 14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start;background-color:#efe7db}
 .note {white-space:pre-wrap;overflow-wrap:anywhere;padding:24px 14px;background:#fff9ed center/100% 100% no-repeat;color:var(--wine);border:1px solid #b28578;align-self:start;transform:rotate(-2deg);font-size:13px}
 .note:nth-child(even) {transform:rotate(2deg);margin-top:16px}
-.write {border-bottom:1px solid}
 .gallery {display:grid;grid-template-columns:1fr 1fr;gap:38px 14px;margin:66px 4px 20px}
 .gallery div {aspect-ratio:3/4;outline:5px solid #fffdfa;box-shadow:0 3px 14px #472c1a29}
 .gallery div:first-child,.gallery div:last-child {grid-column:span 2;aspect-ratio:3/2}
@@ -107,18 +104,11 @@ footer {background:#eee6dc;color:var(--wine)}
 [data-photo=thanks] {width:72%;aspect-ratio:1;margin:0 auto 44px}
 footer h2 {line-height:39px;letter-spacing:.16px;margin:0 0 44px}
 footer p {margin:18px 0 40px;font-size:16px;letter-spacing:.2em;line-height:24px;}
-body:has(dialog[open]) {overflow:hidden}
-dialog {width:min(100%,480px);max-width:none;max-height:90dvh;border:0;border-radius:14px 14px 0 0;margin:auto auto 0;background:var(--cream);color:var(--ink);padding:26px 24px 40px;overscroll-behavior:contain}
-dialog::backdrop {background:#21141699}
-dialog h2 {font-size:19px;margin:0 0 10px}
-dialog p {font-size:12px;line-height:1.6;margin-bottom:20px}
-.close {position:absolute;right:8px;top:8px;width:44px;font-size:26px}
 fieldset {border:0;padding:0}
 fieldset label {display:inline-flex;align-items:center;margin-right:20px;gap:5px}
 form label,fieldset {display:block;margin-bottom:12px}
 input,textarea {display:block;padding:10px;font:16px var(--sans);width:100%;border:1px solid var(--line);background:#fffcf7;accent-color:var(--wine)}
 input[type=radio] {width:18px;height:18px;margin:0}
-form button.action {width:100%;margin:10px 0}
 #status:not(:empty) {position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#42262a;color:white;padding:10px 18px;white-space:nowrap;font-size:13px}
 
 /* 표지와 날짜 카드 */
@@ -145,7 +135,6 @@ form button.action {width:100%;margin:10px 0}
 [data-art=rings] {position:relative;width:54%;margin:0 auto 28px;mix-blend-mode:multiply;mask-image:radial-gradient(closest-side,black 70%,transparent)}
 [data-art=rings]:empty {display:none}
 [data-photo=thanks]:has(img) {mix-blend-mode:multiply;mask-image:radial-gradient(closest-side,black 82%,transparent)}
-#notes {background-position:center bottom;padding-bottom:34cqw;min-height:124cqw;box-shadow:0 6px 20px #65392013}
 #accounts {padding-top:36px}
 
 .trap {position:absolute;left:-10000px;width:1px;height:1px}
@@ -155,7 +144,6 @@ form button.action {width:100%;margin:10px 0}
 .feedback,#guest-state {font-size:13px;color:var(--wine);line-height:1.6}
 .feedback:empty {display:none}
 #more,#refresh {font-size:13px;color:var(--wine);margin:0 10px}
-#guestbook .write {display:block;margin:10px auto 0}
 button:disabled {cursor:wait;opacity:.65}
 #status:not(:empty) {width:max-content;max-width:92vw;white-space:normal;text-align:center}
 
@@ -177,8 +165,8 @@ button:disabled {cursor:wait;opacity:.65}
 #reply-fields legend {padding:0;margin-bottom:9px}
 #reply-fields .choices label {background:#fffcf7;min-height:45px;font-size:13px;border-color:var(--line)}
 #reply-fields .choices label:has(:checked) {background:#f7eaeb;border-color:var(--wine)}
-#reply-fields input:not([type=radio],[type=checkbox]),#reply-fields textarea {margin-top:8px;border-radius:4px;color:inherit}
-#reply-fields input::placeholder {font-size:14px;color:#92867d}
+form input:not([type=radio],[type=checkbox]),form textarea {margin-top:8px;border-radius:4px;color:inherit}
+form input::placeholder,form textarea::placeholder {font-size:14px;color:#92867d}
 .headcount,.headcount div {display:flex;align-items:center;justify-content:space-between}
 .headcount label {margin:0}
 .headcount span,#reply-fields legend span {font-size:12px;color:#786b60}
@@ -190,9 +178,25 @@ button:disabled {cursor:wait;opacity:.65}
 #reply-fields details {margin:0 0 18px;border-top:1px solid var(--line)}
 #reply-fields summary {font:400 13px/1.7 var(--sans);padding:14px 0;letter-spacing:normal}
 #reply-fields summary::after {margin:6px 4px}
-#reply-fields .action {margin:0;padding:15px 8px;border-radius:4px;letter-spacing:.1em;font-weight:500;font-size:14px}
+form .action {width:100%;margin:0;padding:15px 8px;border-radius:4px;letter-spacing:.1em;font-weight:500;font-size:14px}
 #reply-fields .feedback,#preview-note {margin-bottom:14px}
 #reply-fields .consent {font-size:12px}
 #revise {padding-bottom:16px;border-bottom:1px solid var(--line)}
 #revise p {font-size:12px;margin-top:6px}
 #revise:has([value=new]:checked) p {display:none}
+
+/* 축하 메시지 */
+#guest-guide {white-space:pre-line;font-size:clamp(12px,3.3cqw,13px);line-height:1.9}
+#guest {margin:30px auto 38px;text-align:left;font-weight:400;line-height:1.6}
+#guest label {margin-bottom:16px}
+#guest label[for=guest-message] {margin:0}
+#guest-count {float:right;font-size:12px;line-height:22px;color:#786b60;font-variant-numeric:tabular-nums}
+#guest-message {resize:vertical;line-height:1.6;margin-bottom:16px}
+#guest .consent {font-size:12px}
+#guest .feedback {margin-bottom:12px}
+#guest-confirmation:not(:empty) {margin-top:14px;text-align:center;color:var(--wine);font-size:13px}
+.guest-board {background-position:center bottom;background-color:#efe7db;padding:34px 14px 34cqw;margin-bottom:10px;box-shadow:0 6px 20px #65392013}
+#notes {display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+#notes:not(:empty) {min-height:80cqw}
+.guest-board:has(#notes:empty) {background-size:100% auto;padding:0 0 30cqw}
+#guest-state:not(:empty) {padding:22px 8px 34px;background:linear-gradient(#faf6eeef 0%,#faf6eee6 52%,transparent)}
