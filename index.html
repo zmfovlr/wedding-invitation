@@ -19,9 +19,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="꽃다발을 건네는 신랑과 신부의 수채화가 담긴 박노성·최지현의 청첩장">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=rsvp2">
   <script defer src="config.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=rsvp2"></script>
 </head>
 <body>
 <main>
@@ -97,11 +97,63 @@
     <article><h3>Notice</h3>Flower Policy<br>축하 화환은 정중히 사양합니다.<br>소중한 걸음과 따뜻한 축복만으로도 충분히 감사합니다.</article>
   </section>
 
-  <section class="rsvp" id="rsvp">
+  <section class="rsvp" id="rsvp" data-bg="invitationBg">
     <div class="label">RSVP</div>
     <h2 lang="en">Will you join us?</h2>
     <p>참석 여부를 미리 알려주시면<br>더욱 정성껏 준비하겠습니다.</p>
-    <button class="action" data-open="reply">참석 의사 전달하기</button>
+    <form id="reply" aria-label="참석 여부 회신">
+      <input class="trap" name="website" tabindex="-1" aria-hidden="true" autocomplete="off">
+      <p id="reply-status" role="status" tabindex="-1"></p>
+      <fieldset class="choices" aria-label="참석 여부">
+        <label><input type="radio" name="attend" value="yes" required>참석할게요</label>
+        <label><input type="radio" name="attend" value="no">참석이 어려워요</label>
+      </fieldset>
+      <div id="reply-fields" hidden>
+        <fieldset hidden id="revise">
+          <legend>이 브라우저에서 보낸 회신이 있어요.</legend>
+          <div class="choices">
+            <label><input type="radio" name="mode" value="edit" checked>이전 회신 수정</label>
+            <label><input type="radio" name="mode" value="new">다른 분 회신</label>
+          </div>
+          <p>수정하면 마지막 회신이 새 내용으로 바뀝니다.</p>
+        </fieldset>
+        <fieldset>
+          <legend>어느 쪽 하객이신가요?</legend>
+          <div class="choices">
+            <label><input type="radio" name="side" value="신랑측" required>신랑측</label>
+            <label><input type="radio" name="side" value="신부측">신부측</label>
+          </div>
+        </fieldset>
+        <label>이름<input name="name" autocomplete="name" required maxlength="24" pattern=".*\S.*" placeholder="성함을 입력해 주세요"></label>
+        <div id="additional">
+          <div class="headcount">
+            <label for="count">참석 인원 <span>(본인 포함)</span></label>
+            <div>
+              <button type="button" aria-label="참석 인원 줄이기" id="less">−</button>
+              <input id="count" type="number" inputmode="numeric" name="count" min="1" max="20" required value="1">
+              <button type="button" aria-label="참석 인원 늘리기" id="plus">+</button>
+            </div>
+          </div>
+          <fieldset>
+            <legend>식사 여부 <span>(일행 전체)</span></legend>
+            <div class="choices">
+              <label><input type="radio" name="meal" value="예정" checked>식사 예정</label>
+              <label><input type="radio" name="meal" value="안함">식사 안 함</label>
+            </div>
+          </fieldset>
+        </div>
+        <details>
+          <summary>연락처<span id="companion-title"> · 동행인</span> · 메시지 (선택)</summary>
+          <label>연락처<input name="phone" type="tel" autocomplete="tel" maxlength="20"></label>
+          <label id="companions">동행인<input name="companions" maxlength="100"></label>
+          <label>신랑·신부에게만 전할 메시지<textarea name="message" maxlength="300" rows="2"></textarea></label>
+        </details>
+        <p id="preview-note">미리보기용입니다. 이 기기에만 저장되며 신랑·신부에게 전송되지 않습니다.</p>
+        <label class="consent" hidden><input type="checkbox" name="consent" value="yes">예식 준비를 위한 위 정보 수집 및 이용에 동의합니다.</label>
+        <p class="feedback" role="alert"></p>
+        <button type="submit" class="action">회신 저장하기</button>
+      </div>
+    </form>
   </section>
 
   <section id="guestbook">
@@ -132,40 +184,6 @@
   </footer>
 </main>
 
-<dialog id="reply" aria-labelledby="reply-title">
-  <button class="close" aria-label="닫기">×</button>
-  <h2 id="reply-title">참석 여부 회신</h2>
-  <p>미리보기용입니다. 이 기기에만 저장되며 신랑·신부에게 전송되지 않습니다.</p>
-  <form>
-    <input class="trap" name="website" tabindex="-1" aria-hidden="true" autocomplete="off">
-    <fieldset hidden id="revise"><legend>이 브라우저에서 보낸 회신이 있습니다.</legend>
-      <label><input type="radio" name="mode" value="edit" checked>이전 회신 수정</label>
-      <label><input type="radio" name="mode" value="new">다른 분 회신</label>
-    </fieldset>
-    <fieldset><legend>구분</legend>
-      <label><input type="radio" name="side" value="신랑측" required>신랑측</label>
-      <label><input type="radio" name="side" value="신부측">신부측</label>
-    </fieldset>
-    <fieldset><legend>참석 여부</legend>
-      <label><input type="radio" name="attend" value="yes" checked>참석</label>
-      <label><input type="radio" name="attend" value="no">미참석</label>
-    </fieldset>
-    <label>이름<input name="name" required maxlength="24" pattern=".*\S.*"></label>
-    <label>연락처 (선택)<input name="phone" type="tel" maxlength="20"></label>
-    <div id="additional">
-      <label>참석 인원 (본인 포함)<input type="number" name="count" min="1" max="20" required value="1"></label>
-      <fieldset><legend>식사 여부 (일행 전체)</legend>
-        <label><input type="radio" name="meal" value="예정" checked>예정</label>
-        <label><input type="radio" name="meal" value="안함">안함</label>
-      </fieldset>
-      <label>동행인 (선택)<input name="companions" maxlength="100"></label>
-    </div>
-    <label>신랑·신부에게만 전할 메시지 (선택)<textarea name="message" maxlength="300"></textarea></label>
-    <label class="consent" hidden><input type="checkbox" name="consent" value="yes">예식 준비를 위한 위 정보 수집 및 이용에 동의합니다.</label>
-    <p class="feedback" role="alert"></p>
-    <button class="action">회신 저장하기</button>
-  </form>
-</dialog>
 <dialog id="guest" aria-labelledby="guest-title">
   <button class="close" aria-label="닫기">×</button>
   <h2 id="guest-title">축하 메시지 남기기</h2>

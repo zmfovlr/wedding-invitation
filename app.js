@@ -68,14 +68,35 @@ document.querySelectorAll("[data-open]").forEach(button => {
   };
 });
 
-const reply = $("#reply form");
+const reply = $("#reply");
 const guest = $("#guest form");
-function toggleAttendance() {
-  const absent = reply.elements.attend.value === "no";
-  $("#additional").hidden = absent;
-  $("#additional").querySelectorAll("input").forEach(input => input.disabled = absent);
+const count = reply.elements.count;
+function updateCounter() {
+  $("#less").disabled = count.valueAsNumber <= Number(count.min);
+  $("#plus").disabled = count.valueAsNumber >= Number(count.max);
 }
-reply.onchange = toggleAttendance;
+$("#less").onclick = () => { count.stepDown(); updateCounter(); };
+$("#plus").onclick = () => { count.stepUp(); updateCounter(); };
+count.oninput = updateCounter;
+
+function toggleAttendance() {
+  const attend = reply.elements.attend.value;
+  $("#reply-fields").hidden = !attend;
+  for (const part of [$("#additional"), $("#companions"), $("#companion-title")]) {
+    part.hidden = attend !== "yes";
+    part.querySelectorAll("input").forEach(input => input.disabled = part.hidden);
+  }
+  updateCounter();
+}
+reply.onchange = event => {
+  if (event.target.name !== "attend") return;
+  $("#reply-status").textContent = "";
+  toggleAttendance();
+  const choices = $("#reply > .choices");
+  if (choices.getBoundingClientRect().bottom > window.innerHeight - 180) {
+    choices.scrollIntoView({block:"start"});
+  }
+};
 
 toggleAttendance();
 
@@ -147,11 +168,11 @@ async function loadNotes() {
 
 let lastReply = readLocal(":reply");
 if (live) {
-  $("#reply > p").textContent = "회신은 두 사람에게만 전달됩니다. 같은 브라우저에서 마지막 회신을 다시 작성해 수정할 수 있습니다.";
+  $("#preview-note").hidden = true;
   $("#guest > p").textContent = "두 사람이 확인한 뒤 이름과 메시지가 공개됩니다. 연락처 등 개인정보는 적지 말아 주세요.";
   $("#revise").hidden = !lastReply;
-  $(".rsvp .action").textContent = lastReply ? "참석 의사 수정하기" : "참석 의사 전달하기";
-  $("#reply form button").textContent = "회신 전달하기";
+  $("#reply .action").textContent = "회신 전달하기";
+  if (lastReply) $("#reply-status").textContent = "이미 회신하셨어요. 아래에서 수정할 수 있습니다.";
   document.querySelectorAll(".consent").forEach(label => {
     label.hidden = false;
     label.querySelector("input").required = true;
@@ -185,7 +206,7 @@ function preview(data) {
 
 for (const form of [guest,reply]) {
   const isReply = form === reply;
-  const button = form.querySelector("button");
+  const button = form.querySelector(".action");
   const feedback = form.querySelector(".feedback");
   const dialog = form.closest("dialog");
   let pendingId;
@@ -221,18 +242,26 @@ for (const form of [guest,reply]) {
           lastReply = data.id;
           const stored = saveLocal(":reply",lastReply);
           $("#revise").hidden = false;
-          form.elements.mode.value = "edit";
-          $(".rsvp .action").textContent = "참석 의사 수정하기";
-          confirmation = stored ? "참석 여부를 전달했습니다." : "회신 완료. 페이지를 닫으면 수정할 수 없습니다.";
+          confirmation = stored ? "참석 여부를 전달했습니다. 감사합니다." : "회신 완료. 페이지를 닫으면 수정할 수 없습니다.";
         } else {
           confirmation = "메시지를 전달했습니다. 확인 후 공개됩니다.";
         }
         form.elements.consent.checked = false;
       } else confirmation = preview(data);
-      if (!isReply) form.reset();
       feedback.textContent = "";
-      dialog.close();
-      notify(confirmation);
+      if (isReply) {
+        if (live) form.reset();
+        $("#reply details").open = false;
+        toggleAttendance();
+        const status = $("#reply-status");
+        status.textContent = confirmation;
+        status.focus({preventScroll:true});
+        reply.scrollIntoView({block:"center"});
+      } else {
+        form.reset();
+        dialog.close();
+        notify(confirmation);
+      }
     } catch (error) {
       feedback.textContent = !live ? "기기 저장소를 확인해 주세요." :
         /^(이름과|청첩장 연결|이미 접수)/.test(error.message) ? error.message :

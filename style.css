@@ -65,11 +65,9 @@ h1 i {display:block;font:italic 400 12px/1.5 var(--italic);letter-spacing:.16px;
 [data-art=candle] {right:-4%;top:38%;width:26%}
 [data-art=flowers] {bottom:-5%;left:-7%;width:30%}
 [data-art=table] {bottom:-10%;right:-5%;width:36%}
-.rsvp {background-color:#702c3b;padding-block:112px}
-.rsvp .label::before,.rsvp .label::after {display:none}
+.rsvp {background-color:#702c3b;background-blend-mode:soft-light;background-size:100% auto;padding-block:72px}
 .action {background:var(--wine);color:var(--cream);letter-spacing:.24em;padding:13px 26px;margin-top:34px;font-size:13px}
-.rsvp .action,.write {font-size:12px;letter-spacing:.4em}
-.rsvp .action {background:var(--cream);color:var(--wine)}
+.write {font-size:12px;letter-spacing:.4em}
 details {border-bottom:1px solid var(--line);text-align:left}
 details:first-of-type {margin-top:42px}
 summary {padding:18px 0;list-style:none;color:var(--wine);letter-spacing:.1em}
@@ -160,3 +158,41 @@ form button.action {width:100%;margin:10px 0}
 #guestbook .write {display:block;margin:10px auto 0}
 button:disabled {cursor:wait;opacity:.65}
 #status:not(:empty) {width:max-content;max-width:92vw;white-space:normal;text-align:center}
+
+/* 본문에서 바로 회신 */
+.rsvp .label {color:#efd4ae}
+.rsvp h2 {margin:22px 0 12px}
+#reply {margin-top:30px;line-height:1.6;font-weight:400}
+#reply-status:not(:empty) {margin-bottom:18px;color:#ffdfae}
+#reply .choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+#reply .choices label {margin:0;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #ecd6b8b3;border-radius:5px;min-height:54px;cursor:pointer;font-size:clamp(13px,3.7cqw,15px)}
+#reply > .choices {scroll-margin-top:24px}
+#reply .choices input {color:inherit;margin:0;appearance:none;background:transparent;border:1px solid currentColor;border-radius:50%;padding:0;width:16px;height:16px;flex-shrink:0;display:grid;place-items:center;opacity:.78}
+#reply .choices input:checked {opacity:1}
+#reply .choices input:checked::before {content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+#reply .choices label:has(:checked) {background:var(--cream);color:var(--wine);font-weight:500}
+#reply .choices label:has(:focus-visible) {outline:2px solid currentColor;outline-offset:2px}
+#reply-fields {margin-top:16px;background:var(--cream);color:var(--ink);padding:24px 5cqw 5cqw;border-radius:6px;text-align:left}
+#reply-fields fieldset,#reply-fields>label,.headcount {margin-bottom:19px}
+#reply-fields legend {padding:0;margin-bottom:9px}
+#reply-fields .choices label {background:#fffcf7;min-height:45px;font-size:13px;border-color:var(--line)}
+#reply-fields .choices label:has(:checked) {background:#f7eaeb;border-color:var(--wine)}
+#reply-fields input:not([type=radio],[type=checkbox]),#reply-fields textarea {margin-top:8px;border-radius:4px;color:inherit}
+#reply-fields input::placeholder {font-size:14px;color:#92867d}
+.headcount,.headcount div {display:flex;align-items:center;justify-content:space-between}
+.headcount label {margin:0}
+.headcount span,#reply-fields legend span {font-size:12px;color:#786b60}
+.headcount div {border:1px solid var(--line);border-radius:4px;background:#fffcf7}
+.headcount button {width:44px;color:var(--wine);font-size:20px}
+.headcount button:disabled {opacity:.3;cursor:default}
+#reply-fields .headcount #count {width:36px;appearance:textfield;text-align:center;border:0;padding:0;margin:0;height:42px}
+#count::-webkit-inner-spin-button,#count::-webkit-outer-spin-button {-webkit-appearance:none;margin:0}
+#reply-fields details {margin:0 0 18px;border-top:1px solid var(--line)}
+#reply-fields summary {font:400 13px/1.7 var(--sans);padding:14px 0;letter-spacing:normal}
+#reply-fields summary::after {margin:6px 4px}
+#reply-fields .action {margin:0;padding:15px 8px;border-radius:4px;letter-spacing:.1em;font-weight:500;font-size:14px}
+#reply-fields .feedback,#preview-note {margin-bottom:14px}
+#reply-fields .consent {font-size:12px}
+#revise {padding-bottom:16px;border-bottom:1px solid var(--line)}
+#revise p {font-size:12px;margin-top:6px}
+#revise:has([value=new]:checked) p {display:none}
