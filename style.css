@@ -180,7 +180,9 @@ form input::placeholder,form textarea::placeholder {font-size:14px;color:#92867d
 #reply-fields summary::after {margin:6px 4px}
 form .action,#guest-toggle {width:100%;margin:0;padding:15px 8px;border-radius:4px;letter-spacing:.1em;font-weight:500;font-size:14px}
 #reply-fields .feedback,#preview-note {margin-bottom:14px}
-#reply-fields .consent {font-size:12px}
+#rsvp-notice {margin:0 0 14px;font-size:12px;line-height:1.7;text-align:center;text-wrap:balance;color:#69574d}
+@container (max-width:350px) {#rsvp-notice br {display:none}}
+#reply-fields .action {font-size:clamp(13px,3.6cqw,14px);letter-spacing:.03em}
 #revise {padding-bottom:16px;border-bottom:1px solid var(--line)}
 #revise p {font-size:12px;margin-top:6px}
 #revise:has([value=new]:checked) p {display:none}

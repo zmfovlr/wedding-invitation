@@ -183,12 +183,17 @@ if (live) {
   $("#preview-note").hidden = true;
   $("#guest-guide").textContent = "두 사람이 확인한 뒤 이름과 메시지가 공개됩니다.\n연락처 등 개인정보는 적지 말아 주세요.";
   $("#revise").hidden = !lastReply;
-  $("#reply .action").textContent = "회신 전달하기";
-  if (lastReply) $("#reply-status").textContent = "이미 회신하셨어요. 아래에서 수정할 수 있습니다.";
-  document.querySelectorAll(".consent").forEach(label => {
-    label.hidden = false;
-    label.querySelector("input").required = true;
+  $("#rsvp-notice").hidden = false;
+  $("#reply .action").textContent = "정보 수집·이용에 동의하고 회신하기";
+  // 입력 중 엔터 키로 의도치 않게 동의 및 회신하는 것을 방지합니다.
+  reply.addEventListener("keydown", event => {
+    if (event.key === "Enter" && event.target instanceof HTMLInputElement && !event.isComposing) {
+      event.preventDefault();
+    }
   });
+  if (lastReply) $("#reply-status").textContent = "이미 회신하셨어요. 아래에서 수정할 수 있습니다.";
+  $("#guest .consent").hidden = false;
+  guest.elements.consent.required = true;
   $("#refresh").hidden = false;
   $("#refresh").onclick = loadNotes;
   loadNotes();
@@ -229,7 +234,16 @@ for (const form of [guest,reply]) {
   form.onsubmit = async event => {
     event.preventDefault();
     if (button.disabled) return;
-    const data = Object.fromEntries(new FormData(form));
+    const fields = new FormData(form);
+    if (live && isReply) {
+      if (event.submitter !== button) {
+        feedback.textContent = "안내를 확인한 뒤 회신 버튼을 눌러 주세요.";
+        return;
+      }
+      // 구형 모바일 브라우저에서도 실제로 선택한 제출 버튼의 값만 포함합니다.
+      fields.append(event.submitter.name, event.submitter.value);
+    }
+    const data = Object.fromEntries(fields);
     data.action = isReply ? "rsvp" : "guest";
     data.name = data.name.trim();
     data.message = data.message.trim();
@@ -261,7 +275,6 @@ for (const form of [guest,reply]) {
         } else {
           confirmation = "메시지를 전달했습니다. 확인 후 공개됩니다.";
         }
-        form.elements.consent.checked = false;
       } else confirmation = preview(data);
       feedback.textContent = "";
       if (isReply) {
