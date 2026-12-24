@@ -178,7 +178,7 @@ form input::placeholder,form textarea::placeholder {font-size:14px;color:#92867d
 #reply-fields details {margin:0 0 18px;border-top:1px solid var(--line)}
 #reply-fields summary {font:400 13px/1.7 var(--sans);padding:14px 0;letter-spacing:normal}
 #reply-fields summary::after {margin:6px 4px}
-form .action {width:100%;margin:0;padding:15px 8px;border-radius:4px;letter-spacing:.1em;font-weight:500;font-size:14px}
+form .action,#guest-toggle {width:100%;margin:0;padding:15px 8px;border-radius:4px;letter-spacing:.1em;font-weight:500;font-size:14px}
 #reply-fields .feedback,#preview-note {margin-bottom:14px}
 #reply-fields .consent {font-size:12px}
 #revise {padding-bottom:16px;border-bottom:1px solid var(--line)}
@@ -186,10 +186,14 @@ form .action {width:100%;margin:0;padding:15px 8px;border-radius:4px;letter-spac
 #revise:has([value=new]:checked) p {display:none}
 
 /* 축하 메시지 */
-#guest-guide {white-space:pre-line;font-size:clamp(12px,3.3cqw,13px);line-height:1.9}
-#guest {margin:26px -2cqw 38px;padding:22px 4.5cqw 4.5cqw;background:#f3e5df;border:1px solid #e4cac1;border-radius:12px;text-align:left;font-weight:400;line-height:1.6}
+#guest-toggle {display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.6;scroll-margin-top:16px;border:1px solid var(--wine)}
+#guest-toggle::after {content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+#guest-toggle[aria-expanded=true] {background:transparent;color:var(--wine)}
+#guest-toggle[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+#guest-guide {text-align:center;margin-bottom:18px;white-space:pre-line;font-size:clamp(12px,3.3cqw,13px);line-height:1.9}
+#guest {margin:14px -2cqw 0;padding:22px 4.5cqw 4.5cqw;background:#f3e5df;border:1px solid #e4cac1;border-radius:12px;text-align:left;font-weight:400;line-height:1.6}
 #guest label[for] {display:flex;align-items:center;gap:7px;margin:0;color:var(--wine);font-size:15px;font-weight:600;cursor:text}
-#guest label svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#guest label svg,#guest-toggle svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #guest-count {margin-left:auto;font-size:12px;color:#705753;font-weight:400;font-variant-numeric:tabular-nums}
 #guest-name,#guest-message {padding:12px 14px;margin:8px 0 19px;border:1.5px solid #98676b;border-radius:6px;background:#fff;color:#402d2d;caret-color:var(--wine);box-shadow:0 2px 4px #6720340a}
 #guest-name {height:50px}
@@ -199,7 +203,7 @@ form .action {width:100%;margin:0;padding:15px 8px;border-radius:4px;letter-spac
 #guest .consent {font-size:12px;margin-bottom:16px}
 #guest .feedback {margin-bottom:12px}
 #guest-confirmation:not(:empty) {margin-top:14px;text-align:center;color:var(--wine);font-size:13px}
-.guest-board {background-position:center bottom;background-color:#efe7db;padding:34px 14px 34cqw;margin-bottom:10px;box-shadow:0 6px 20px #65392013}
+.guest-board {margin-top:32px;background-position:center bottom;background-color:#efe7db;padding:34px 14px 34cqw;margin-bottom:10px;box-shadow:0 6px 20px #65392013}
 #notes {display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
 #notes:not(:empty) {min-height:80cqw}
 .guest-board:has(#notes:empty) {background-size:100% auto;padding:0 0 30cqw}

@@ -61,6 +61,20 @@ document.querySelectorAll("details[data-side]").forEach(detail => {
 
 const reply = $("#reply");
 const guest = $("#guest");
+const guestToggle = $("#guest-toggle");
+function setGuestOpen(open) {
+  guest.hidden = !open;
+  guestToggle.setAttribute("aria-expanded", String(open));
+  guestToggle.querySelector("span").textContent = open ? "작성란 접기" : "축하 메시지 남기기";
+  if (open) {
+    $("#guest-confirmation").textContent = "";
+    if (guest.getBoundingClientRect().bottom > window.innerHeight) {
+      guestToggle.scrollIntoView({block:"start"});
+    }
+  }
+}
+guestToggle.onclick = () => setGuestOpen(guest.hidden);
+
 const guestMessage = guest.elements.message;
 function updateGuestCount() {
   $("#guest-count").textContent = guestMessage.value.length + " / " + guestMessage.maxLength;
@@ -211,7 +225,6 @@ for (const form of [guest,reply]) {
   if (!isReply) form.addEventListener("input", () => {
     pendingId = null;
     feedback.textContent = "";
-    $("#guest-confirmation").textContent = "";
   });
   form.onsubmit = async event => {
     event.preventDefault();
@@ -227,6 +240,7 @@ for (const form of [guest,reply]) {
     const original = button.textContent;
     const enabled = Array.from(form.elements).filter(el => !el.disabled);
     enabled.forEach(el => el.disabled = true);
+    if (!isReply) guestToggle.disabled = true;
     button.textContent = "저장 중…";
     feedback.textContent = "";
     let confirmation;
@@ -261,6 +275,7 @@ for (const form of [guest,reply]) {
       } else {
         form.reset();
         updateGuestCount();
+        setGuestOpen(false);
         $("#guest-confirmation").textContent = confirmation;
       }
     } catch (error) {
@@ -271,6 +286,10 @@ for (const form of [guest,reply]) {
       enabled.forEach(el => el.disabled = false);
       button.textContent = original;
       if (isReply) toggleAttendance();
+      else {
+        guestToggle.disabled = false;
+        if (guest.hidden) guestToggle.focus();
+      }
     }
   };
 }
