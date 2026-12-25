@@ -322,11 +322,16 @@ async function loadNotes() {
 }
 
 // 참석 명단 초기화 전 발급된 수정 키와 임시 사본만 폐기합니다.
-const replyIdKey = ":reply:v2";
-const replyDataKey = ":reply-values:v2";
-removeLocal(":reply");
-removeLocal(":reply-values");
-try { sessionStorage.removeItem("invitation.reply"); } catch {}
+const replyIdKey = ":reply:v3";
+const replyDataKey = ":reply-values:v3";
+for (const suffix of ["", ":v2"]) {
+  removeLocal(":reply" + suffix);
+  removeLocal(":reply-values" + suffix);
+}
+try {
+  sessionStorage.removeItem("invitation.reply");
+  sessionStorage.removeItem("invitation.reply.v2");
+} catch {}
 const revise = $("#revise");
 const replyExpiry = Date.parse("2027-06-14T00:00:00+09:00");
 const replyKeys = ["attend","side","name","count","meal","phone","companions","message"];
@@ -435,7 +440,7 @@ if (live) {
   loadNotes();
 } else {
   try {
-    const saved = JSON.parse(sessionStorage.getItem("invitation.reply.v2") || "{}");
+    const saved = JSON.parse(sessionStorage.getItem("invitation.reply.v3") || "{}");
     for (const [key, value] of Object.entries(saved)) {
       const field = reply.elements.namedItem(key);
       if (field) field.value = value;
@@ -449,7 +454,7 @@ if (live) {
 
 function preview(data) {
   if (data.action === "rsvp") {
-    sessionStorage.setItem("invitation.reply.v2", JSON.stringify(data));
+    sessionStorage.setItem("invitation.reply.v3", JSON.stringify(data));
     return "이 탭에만 회신을 저장했습니다.";
   }
   updateNotes([{id:randomId(),name:data.name,message:data.message}, ...notes]);
