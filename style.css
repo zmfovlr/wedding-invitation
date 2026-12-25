@@ -161,8 +161,6 @@ input[type=radio] {width:18px;height:18px;margin:0}
 
 .trap {position:absolute;left:-10000px;width:1px;height:1px}
 [hidden] {display:none!important}
-.consent {display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.7}
-.consent input {width:18px;height:18px;margin:2px 0;flex-shrink:0}
 .feedback,#guest-state {font-size:13px;color:var(--pine);line-height:1.6}
 .feedback:empty {display:none}
 #more,#refresh {font-size:13px;color:var(--pine);margin:0 10px}
@@ -232,7 +230,7 @@ form .action,#guest-toggle {width:100%;margin:0;padding:15px 8px;border-radius:4
 #guest-message {resize:vertical;line-height:30px;min-height:146px;background-image:repeating-linear-gradient(transparent 0 29px,#e7dfd1 29px 30px),linear-gradient(var(--linen),var(--linen));background-origin:content-box,padding-box;background-clip:content-box,padding-box;background-attachment:local}
 #guest-name::placeholder,#guest-message::placeholder {font-size:clamp(14px,3.9cqw,15px);color:var(--muted);opacity:1}
 #guest-name:focus,#guest-message:focus {border-color:var(--pine);outline:2px solid var(--pine);outline-offset:-2px;box-shadow:0 0 0 4px #7d836d38}
-#guest .consent {font-size:12px;margin-bottom:16px}
+#guest .action {font-size:clamp(12px,3.6cqw,14px);letter-spacing:0;text-wrap:balance}
 #guest .feedback {margin-bottom:12px}
 #guest-confirmation:not(:empty) {margin-top:14px;text-align:center;color:var(--pine);font-size:13px}
 .guest-board {margin-top:32px;background-position:center bottom;background-color:var(--ivory);padding:34px 14px 34cqw;margin-bottom:10px;box-shadow:0 6px 20px #493d2c20}

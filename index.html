@@ -19,9 +19,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="꽃다발을 건네는 신랑과 신부의 수채화가 담긴 박노성·최지현의 청첩장">
-  <link rel="stylesheet" href="style.css?v=sage1">
+  <link rel="stylesheet" href="style.css?v=guest-consent1">
   <script defer src="config.js?v=sage1"></script>
-  <script defer src="app.js?v=rsvp3"></script>
+  <script defer src="app.js?v=guest-consent1"></script>
 </head>
 <body>
 <main>
@@ -193,9 +193,8 @@
         <span id="guest-count" aria-hidden="true">0 / 140</span>
       </label>
       <textarea id="guest-message" name="message" required maxlength="140" rows="4" placeholder="여기를 눌러 축하의 말을 남겨 주세요"></textarea>
-      <label class="consent" hidden><input type="checkbox" name="consent" value="yes">이름과 메시지의 저장 및 청첩장 공개에 동의합니다.</label>
       <p class="feedback" role="alert"></p>
-      <button type="submit" class="action">메시지 보내기</button>
+      <button type="submit" class="action" name="consent" value="yes" aria-describedby="guest-guide">메시지 저장하기</button>
     </form>
     <p id="guest-confirmation" role="status"></p>
     <div class="guest-board" data-bg="guestbookBg">

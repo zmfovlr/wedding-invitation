@@ -213,12 +213,11 @@ const guestConfirmation = $("#guest-confirmation");
 const guestButton = $("#guest .action");
 
 function setGuestMode(instant) {
-  if (instantGuestbook !== instant) guest.elements.consent.checked = false;
   instantGuestbook = instant;
   $("#guest-guide").textContent = instant
-    ? "이름과 메시지가 등록 즉시 공개됩니다.\n작성한 브라우저에서 내 글을 삭제할 수 있어요.\n연락처 등 개인정보는 적지 말아 주세요."
+    ? "이름과 메시지가 청첩장에 등록 즉시 공개됩니다.\n작성한 브라우저에서 내 글을 삭제할 수 있어요.\n연락처 등 개인정보는 적지 말아 주세요."
     : "두 사람이 확인한 뒤 이름과 메시지가 공개됩니다.\n연락처 등 개인정보는 적지 말아 주세요.";
-  guestButton.textContent = instant ? "메시지 등록하기" : "메시지 보내기";
+  guestButton.textContent = "이름과 메시지 저장·공개에 동의하고 " + (instant ? "등록하기" : "보내기");
   guestButton.disabled = false;
 }
 
@@ -415,6 +414,7 @@ revise.onclick = async () => {
 if (live) {
   $("#preview-note").hidden = true;
   $("#guest-guide").textContent = "방명록에 연결하고 있습니다.";
+  guestButton.textContent = "연결 중…";
   guestButton.disabled = true;
   $("#device-notice").hidden = false;
   if (Date.now() >= replyExpiry) clearReply("");
@@ -427,14 +427,6 @@ if (live) {
   }
   $("#rsvp-notice").hidden = false;
   $("#reply .action").textContent = "정보 수집·이용에 동의하고 회신하기";
-  // 입력 중 엔터 키로 의도치 않게 동의 및 회신하는 것을 방지합니다.
-  reply.addEventListener("keydown", event => {
-    if (event.key === "Enter" && event.target instanceof HTMLInputElement && !event.isComposing) {
-      event.preventDefault();
-    }
-  });
-  $("#guest .consent").hidden = false;
-  guest.elements.consent.required = true;
   $("#refresh").hidden = false;
   $("#refresh").onclick = loadNotes;
   loadNotes();
@@ -466,6 +458,12 @@ for (const form of [guest,reply]) {
   const button = form.querySelector(".action");
   const feedback = form.querySelector(".feedback");
   let pendingId;
+  // 한 줄 입력란에서 엔터로 동의 및 제출되는 것을 막고, 메시지 줄바꿈은 허용합니다.
+  if (live) form.addEventListener("keydown", event => {
+    if (event.key === "Enter" && event.target instanceof HTMLInputElement && !event.isComposing) {
+      event.preventDefault();
+    }
+  });
   if (!isReply) form.addEventListener("input", () => {
     pendingId = null;
     feedback.textContent = "";
@@ -474,9 +472,9 @@ for (const form of [guest,reply]) {
     event.preventDefault();
     if (button.disabled) return;
     const fields = new FormData(form);
-    if (live && isReply) {
+    if (live) {
       if (event.submitter !== button) {
-        feedback.textContent = "안내를 확인한 뒤 회신 버튼을 눌러 주세요.";
+        feedback.textContent = isReply ? "안내를 확인한 뒤 회신 버튼을 눌러 주세요." : "안내를 확인한 뒤 아래 동의 버튼을 눌러 주세요.";
         return;
       }
       // 구형 모바일 브라우저에서도 실제로 선택한 제출 버튼의 값만 포함합니다.
