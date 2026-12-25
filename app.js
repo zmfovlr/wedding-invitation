@@ -149,10 +149,9 @@ count.oninput = updateCounter;
 function toggleAttendance() {
   const attend = reply.elements.attend.value;
   $("#reply-fields").hidden = !attend;
-  for (const part of [$("#additional"), $("#companions"), $("#companion-title")]) {
-    part.hidden = attend !== "yes";
-    part.querySelectorAll("input").forEach(input => input.disabled = part.hidden);
-  }
+  const additional = $("#additional");
+  additional.hidden = attend !== "yes";
+  additional.querySelectorAll("input").forEach(input => input.disabled = additional.hidden);
   updateCounter();
 }
 reply.onchange = event => {
@@ -333,7 +332,7 @@ try {
 } catch {}
 const revise = $("#revise");
 const replyExpiry = Date.parse("2027-06-14T00:00:00+09:00");
-const replyKeys = ["attend","side","name","count","meal","phone","companions","message"];
+const replyKeys = ["attend","side","name","count","meal","phone"];
 const editState = $("#edit-state");
 let lastReply = readLocal(replyIdKey);
 let lastValues = null;
@@ -355,7 +354,6 @@ function saveReply(data, serverLookup) {
 function resetReply(message) {
   editVersion++;
   reply.reset();
-  $("#reply details").open = false;
   $("#reply .feedback").textContent = "";
   $("#reply-status").textContent = message;
   editState.textContent = "";
@@ -383,7 +381,6 @@ function fillReply(values) {
   for (const key of replyKeys) {
     if (values[key] != null) reply.elements.namedItem(key).value = values[key];
   }
-  $("#reply details").open = Boolean(values.phone || values.companions || values.message);
   toggleAttendance();
 }
 
@@ -483,7 +480,7 @@ for (const form of [guest,reply]) {
     const data = Object.fromEntries(fields);
     data.action = isReply ? "rsvp" : "guest";
     data.name = data.name.trim();
-    data.message = data.message.trim();
+    if (!isReply) data.message = data.message.trim();
     if (!data.name || (!isReply && !data.message)) {
       feedback.textContent = "빈칸을 채워 주세요.";
       return;

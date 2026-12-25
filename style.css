@@ -189,15 +189,12 @@ form input:not([type=radio],[type=checkbox]),form textarea {margin-top:8px;borde
 form input::placeholder,form textarea::placeholder {font-size:14px;color:var(--muted)}
 .headcount,.headcount div {display:flex;align-items:center;justify-content:space-between}
 .headcount label {margin:0}
-.headcount span,#reply-fields legend span {font-size:12px;color:var(--muted)}
+.headcount span,#reply-fields legend span,#reply-fields>label span {font-size:12px;color:var(--muted)}
 .headcount div {border:1px solid var(--line);border-radius:4px;background:var(--linen)}
 .headcount button {width:44px;color:var(--pine);font-size:20px}
 .headcount button:disabled {opacity:.3;cursor:default}
 #reply-fields .headcount #count {width:36px;appearance:textfield;text-align:center;border:0;padding:0;margin:0;height:42px}
 #count::-webkit-inner-spin-button,#count::-webkit-outer-spin-button {-webkit-appearance:none;margin:0}
-#reply-fields details {margin:0 0 18px;border-top:1px solid var(--line)}
-#reply-fields summary {font:400 13px/1.7 var(--sans);padding:14px 0;letter-spacing:normal}
-#reply-fields summary::after {margin:6px 4px}
 form .action,#guest-toggle {width:100%;margin:0;padding:15px 8px;border-radius:4px;letter-spacing:.1em;font-weight:500;font-size:14px}
 #reply-fields .feedback,#preview-note {margin-bottom:14px}
 #rsvp-notice {margin:0 0 14px;font-size:12px;line-height:1.7;text-align:center;text-wrap:balance;color:var(--muted)}
