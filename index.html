@@ -19,9 +19,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="꽃다발을 건네는 신랑과 신부의 수채화가 담긴 박노성·최지현의 청첩장">
-  <link rel="stylesheet" href="style.css?v=reply-reset1">
+  <link rel="stylesheet" href="style.css?v=countdown1">
   <script defer src="config.js"></script>
-  <script defer src="app.js?v=reply-reset1"></script>
+  <script defer src="app.js?v=countdown1"></script>
 </head>
 <body>
 <main>
@@ -41,6 +41,22 @@
         <time datetime="2027-05-15T14:00:00+09:00">2027년 5월 15일<br>토요일 오후 2시</time>
         엘로라인가든
       </div>
+    </div>
+    <div id="countdown" hidden>
+      <table aria-label="예식 달력">
+        <caption lang="en"></caption>
+        <thead lang="en">
+          <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="remaining" role="timer" aria-live="off">
+        <span><b></b>Days</span>
+        <span><b></b>Hours</span>
+        <span><b></b>Min</span>
+        <span><b></b>Sec</span>
+      </div>
+      <p></p>
     </div>
     <a class="scroll" href="#invitation">Scroll</a>
   </header>

@@ -2,6 +2,61 @@
 
 const $ = selector => document.querySelector(selector);
 
+function showCountdown(dateTime) {
+  const target = Date.parse(dateTime);
+  if (!Number.isFinite(target)) return;
+  const [year, month, day] = dateTime.slice(0,10).split("-").map(Number);
+  const first = new Date(Date.UTC(year,month-1,1));
+  const lastDay = new Date(Date.UTC(year,month,0)).getUTCDate();
+  const calendar = $("#countdown table");
+  calendar.caption.textContent = first.toLocaleDateString("en-US", {month:"long", year:"numeric", timeZone:"UTC"});
+  const body = calendar.tBodies[0];
+  // 예식장 현지 날짜를 사용해 해외에서도 같은 요일과 날짜를 표시합니다.
+  for (let start = 1 - first.getUTCDay(); start <= lastDay; start += 7) {
+    const row = body.insertRow();
+    for (let n = start; n < start + 7; n++) {
+      const cell = row.insertCell();
+      if (n < 1 || n > lastDay) continue;
+      if (n === day) {
+        const mark = document.createElement("time");
+        mark.dateTime = dateTime;
+        mark.textContent = n;
+        mark.setAttribute("aria-label", n + "일 결혼식");
+        cell.append(mark);
+      } else cell.textContent = n;
+    }
+  }
+
+  const timer = $("#countdown .remaining");
+  const digits = timer.querySelectorAll("b");
+  const message = $("#countdown p");
+  const midnight = Date.parse(dateTime.slice(0,10) + "T00:00:00+09:00");
+  let nextTick;
+  function tick() {
+    clearTimeout(nextTick);
+    if (document.hidden) return;
+    const now = Date.now();
+    const left = Math.max(0,Math.ceil((target-now)/1000));
+    const parts = [Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60];
+    parts.forEach((value,i) => {
+      const text = String(value).padStart(2,"0");
+      if (digits[i].textContent !== text) digits[i].textContent = text;
+    });
+    const [days,hours,minutes,seconds] = parts;
+    timer.setAttribute("aria-label", `예식까지 ${days}일 ${hours}시간 ${minutes}분 ${seconds}초`);
+    const dDay = Math.ceil((midnight-now)/86400000);
+    const line = left === 0 ? "함께해 주셔서 감사합니다." :
+      dDay > 0 ? `결혼식까지 ${dDay}일 남았습니다.` : "오늘은 저희의 결혼식 날입니다.";
+    if (message.textContent !== line) message.textContent = line;
+    if (left) nextTick = setTimeout(tick, 1000 - now % 1000);
+  }
+  document.addEventListener("visibilitychange",tick);
+  window.addEventListener("pageshow",tick);
+  tick();
+  $("#countdown").hidden = false;
+}
+showCountdown($("#date time").dateTime);
+
 document.querySelectorAll("[data-photo], [data-art], [data-bg]").forEach(slot => {
   const {photo, art, bg} = slot.dataset;
   const path = (photo || art || bg).split(".").reduce((item, key) => item[key], images);

@@ -218,3 +218,17 @@ form .action,#guest-toggle {width:100%;margin:0;padding:15px 8px;border-radius:4
 #notes:not(:empty) {min-height:80cqw}
 .guest-board:has(#notes:empty) {background-size:100% auto;padding:0 0 30cqw}
 #guest-state:not(:empty) {padding:22px 8px 34px;background:linear-gradient(#faf6eeef 0%,#faf6eee6 52%,transparent)}
+
+/* Save the Date 아래 달력과 카운트다운 */
+#countdown {width:82%;margin:11cqw auto 5cqw;color:var(--wine);scroll-margin-top:22px}
+#countdown table {width:100%;table-layout:fixed;border-collapse:collapse;color:#56443d;font:400 clamp(14px,3.8cqw,17px)/1.3 Georgia,var(--sans)}
+#countdown caption {font:italic 500 clamp(30px,8.3cqw,38px)/1.2 var(--italic);color:var(--wine);margin-bottom:5cqw}
+#countdown th {font:400 clamp(10px,2.65cqw,12px)/1.5 var(--sans);color:#886344;letter-spacing:.09em;text-transform:uppercase;padding:0 0 2.3cqw}
+#countdown td {padding:0;height:clamp(32px,9.4cqw,42px)}
+#countdown td:first-child {color:#aa4354}
+#countdown td time {display:inline-grid;place-items:center;width:clamp(29px,8.3cqw,36px);aspect-ratio:1;border-radius:50%;color:#fff;background:var(--wine)}
+.remaining {display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #decbb5;margin-top:4cqw;padding-top:5cqw;font-variant-numeric:tabular-nums}
+.remaining span {position:relative;color:#886344;font:400 clamp(10px,2.55cqw,12px)/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.remaining span+span::before {position:absolute;left:0;top:0;content:"·";color:#ae805c;font:clamp(20px,6cqw,28px)/1.3 Georgia,serif}
+.remaining b {display:block;margin-bottom:5px;letter-spacing:0;font:400 clamp(24px,6.9cqw,32px)/1.2 Georgia,var(--sans);color:var(--wine)}
+#countdown p {font:400 clamp(14px,3.8cqw,17px)/1.7 var(--serif);margin-top:4.5cqw}
