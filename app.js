@@ -204,32 +204,120 @@ async function requestSheet(data) {
 
 let notes = [];
 let shown = 6;
+let notesRevision = 0;
+let instantGuestbook = !live;
+const guestKeys = new Map();
+const guestKey = id => ":guest-owner:" + id;
+const guestStatus = $("#guest-state");
+const guestConfirmation = $("#guest-confirmation");
+const guestButton = $("#guest .action");
+
+function setGuestMode(instant) {
+  if (instantGuestbook !== instant) guest.elements.consent.checked = false;
+  instantGuestbook = instant;
+  $("#guest-guide").textContent = instant
+    ? "이름과 메시지가 등록 즉시 공개됩니다.\n작성한 브라우저에서 내 글을 삭제할 수 있어요.\n연락처 등 개인정보는 적지 말아 주세요."
+    : "두 사람이 확인한 뒤 이름과 메시지가 공개됩니다.\n연락처 등 개인정보는 적지 말아 주세요.";
+  guestButton.textContent = instant ? "메시지 등록하기" : "메시지 보내기";
+  guestButton.disabled = false;
+}
+
+// 서버가 저장한 뒤 응답이 끊겨도 새로고침으로 삭제 권한을 찾을 수 있게 합니다.
+async function rememberGuestKey(secret) {
+  if (!crypto.subtle) return;
+  const bytes = new TextEncoder().encode("guest:" + secret);
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  const id = "g2:" + btoa(String.fromCharCode(...new Uint8Array(hash)))
+    .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/, "");
+  guestKeys.set(id, secret);
+  saveLocal(guestKey(id), secret);
+}
+
+function updateNotes(next) {
+  notesRevision++;
+  notes = next;
+  renderNotes();
+  guestStatus.textContent = notes.length ? "" : "아직 공개된 메시지가 없습니다.";
+}
+
+function addDeleteButton(card, id, secret) {
+  const controls = document.createElement("div");
+  controls.className = "note-actions";
+  const question = document.createElement("span");
+  question.textContent = "삭제할까요?";
+  question.hidden = true;
+  const cancel = document.createElement("button");
+  const remove = document.createElement("button");
+  cancel.type = remove.type = "button";
+  cancel.textContent = "취소";
+  cancel.hidden = true;
+  remove.textContent = "내 글 삭제";
+  controls.append(question, cancel, remove);
+  card.append(controls);
+  cancel.onclick = () => {
+    question.hidden = cancel.hidden = true;
+    remove.textContent = "내 글 삭제";
+    remove.focus();
+  };
+  remove.onclick = async () => {
+    if (cancel.hidden) {
+      question.hidden = cancel.hidden = false;
+      remove.textContent = "삭제";
+      cancel.focus({preventScroll:true});
+      return;
+    }
+    cancel.disabled = remove.disabled = true;
+    remove.textContent = "삭제 중";
+    try {
+      if (live) {
+        const result = await requestSheet({action:"deleteGuest", id:secret, noteId:id});
+        if (!result.deleted) throw new Error();
+      }
+      const next = notes.filter(note => note.id !== id);
+      if (!live && !saveLocal(":notes", JSON.stringify(next)) && readLocal(":notes")) throw new Error();
+      guestKeys.delete(id);
+      removeLocal(guestKey(id));
+      updateNotes(next);
+      guestConfirmation.textContent = "축하 메시지를 삭제했습니다.";
+    } catch {
+      cancel.disabled = remove.disabled = false;
+      remove.textContent = "다시 삭제";
+      guestConfirmation.textContent = "삭제를 확인하지 못했어요. 다시 시도해 주세요.";
+    }
+  };
+}
+
 function renderNotes() {
   const list = $("#notes");
   list.replaceChildren();
-  notes.slice(0,shown).forEach(({name, message}, index) => {
-    const card = document.createElement("p");
+  notes.slice(0,shown).forEach(({name, message, id}, index) => {
+    const card = document.createElement("div");
     card.className = "note";
     const path = images.cards[index % images.cards.length];
     if (path) card.style.backgroundImage = 'url("' + path + '")';
     card.textContent = message + "\n\n— " + name;
+    const secret = id && (guestKeys.get(id) || readLocal(guestKey(id)));
+    if (id && (!live || secret)) addDeleteButton(card, id, secret);
     list.append(card);
   });
   $("#more").hidden = notes.length <= shown;
 }
 $("#more").onclick = () => { shown += 6; renderNotes(); };
 async function loadNotes() {
-  const status = $("#guest-state");
+  const revision = notesRevision;
   $("#refresh").disabled = true;
-  status.textContent = "축하 메시지를 불러오는 중입니다.";
+  guestStatus.textContent = "축하 메시지를 불러오는 중입니다.";
   try {
     const result = await requestSheet();
+    if (revision !== notesRevision) return;
     if (!Array.isArray(result.notes)) throw new Error();
-    notes = result.notes;
-    renderNotes();
-    status.textContent = notes.length ? "" : "아직 공개된 메시지가 없습니다.";
+    if (!guestToggle.disabled) setGuestMode(result.guestbookVersion === 2);
+    updateNotes(result.notes);
   } catch {
-    status.textContent = "메시지를 불러오지 못했습니다. 다시 시도해 주세요.";
+    if (revision !== notesRevision) return;
+    guestStatus.textContent = "메시지를 불러오지 못했습니다. 다시 시도해 주세요.";
+    if (guestButton.disabled && !guestToggle.disabled)
+      $("#guest-guide").textContent = "아래 새로고침을 눌러 방명록에 다시 연결해 주세요.";
   } finally { $("#refresh").disabled = false; }
 }
 
@@ -321,7 +409,8 @@ revise.onclick = async () => {
 
 if (live) {
   $("#preview-note").hidden = true;
-  $("#guest-guide").textContent = "두 사람이 확인한 뒤 이름과 메시지가 공개됩니다.\n연락처 등 개인정보는 적지 말아 주세요.";
+  $("#guest-guide").textContent = "방명록에 연결하고 있습니다.";
+  guestButton.disabled = true;
   $("#device-notice").hidden = false;
   if (Date.now() >= replyExpiry) clearReply("");
   if (lastReply) {
@@ -363,8 +452,7 @@ function preview(data) {
     sessionStorage.setItem("invitation.reply.v2", JSON.stringify(data));
     return "이 탭에만 회신을 저장했습니다.";
   }
-  notes.unshift({name:data.name,message:data.message});
-  renderNotes();
+  updateNotes([{id:randomId(),name:data.name,message:data.message}, ...notes]);
   return saveLocal(":notes",JSON.stringify(notes)) ? "이 브라우저에만 저장했습니다." : "새로고침하면 메시지가 사라집니다.";
 }
 
@@ -411,11 +499,23 @@ for (const form of [guest,reply]) {
           if (!pendingId) pendingId = randomId();
           data.id = pendingId;
         }
+        if (!isReply && instantGuestbook) {
+          data.publish = true;
+          await rememberGuestKey(data.id);
+        }
         const result = await requestSheet(data);
         pendingId = null;
         if (isReply) {
           const stored = saveReply(data, result.canReadReply === true);
           confirmation = stored ? "참석 여부를 전달했습니다. 감사합니다." : "회신 완료. 페이지를 닫으면 이전 내용을 불러오지 못할 수 있습니다.";
+        } else if (result.published === true && result.noteId) {
+          const id = result.noteId;
+          guestKeys.set(id, data.id);
+          const stored = saveLocal(guestKey(id), data.id);
+          updateNotes([{id,name:data.name,message:data.message}, ...notes.filter(note => note.id !== id)]);
+          confirmation = stored ? "축하 메시지를 공개했습니다." : "공개했습니다. 이 창을 닫으면 내 글을 삭제할 수 없어요.";
+        } else if (result.published === false) {
+          confirmation = "이미 접수된 메시지입니다. 현재 비공개 상태입니다.";
         } else {
           confirmation = "메시지를 전달했습니다. 확인 후 공개됩니다.";
         }

@@ -93,6 +93,11 @@ h3 {color:var(--wine);margin-bottom:6px}
 .location details p {padding:8px 0 0}
 .note {white-space:pre-wrap;overflow-wrap:anywhere;padding:24px 14px;background:#fff9ed center/100% 100% no-repeat;color:var(--wine);border:1px solid #b28578;align-self:start;transform:rotate(-2deg);font-size:13px}
 .note:nth-child(even) {transform:rotate(2deg);margin-top:16px}
+.note-actions {display:flex;flex-wrap:wrap;justify-content:center;margin:12px -6px -12px;border-top:1px solid #75293938;font:500 12px/1.5 var(--sans)}
+.note-actions span {flex-basis:100%;margin-top:10px}
+.note-actions button {min-width:44px;color:var(--ink)}
+.note-actions button:last-child {color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+.note-actions button:disabled {opacity:.6}
 .gallery {display:grid;grid-template-columns:1fr 1fr;gap:38px 14px;margin:66px 4px 20px}
 .gallery div {aspect-ratio:3/4;outline:5px solid #fffdfa;box-shadow:0 3px 14px #472c1a29}
 .gallery div:first-child,.gallery div:last-child {grid-column:span 2;aspect-ratio:3/2}
