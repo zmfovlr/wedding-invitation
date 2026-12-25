@@ -101,7 +101,6 @@ function toggleAttendance() {
   updateCounter();
 }
 reply.onchange = event => {
-  if (event.target.name === "mode") return selectReplyMode(event.target.value);
   if (event.target.name !== "attend") return;
   $("#reply-status").textContent = "";
   toggleAttendance();
@@ -179,11 +178,17 @@ async function loadNotes() {
   } finally { $("#refresh").disabled = false; }
 }
 
-// 기존 브라우저에 남아 있는 응답 ID는 계속 수정 키로 사용합니다.
+// 참석 명단 초기화 전 발급된 수정 키와 임시 사본만 폐기합니다.
+const replyIdKey = ":reply:v2";
+const replyDataKey = ":reply-values:v2";
+removeLocal(":reply");
+removeLocal(":reply-values");
+try { sessionStorage.removeItem("invitation.reply"); } catch {}
+const revise = $("#revise");
 const replyExpiry = Date.parse("2027-06-14T00:00:00+09:00");
 const replyKeys = ["attend","side","name","count","meal","phone","companions","message"];
 const editState = $("#edit-state");
-let lastReply = readLocal(":reply");
+let lastReply = readLocal(replyIdKey);
 let lastValues = null;
 let editVersion = 0;
 
@@ -194,10 +199,10 @@ function removeLocal(key) {
 function saveReply(data, serverLookup) {
   lastReply = data.id;
   lastValues = Object.fromEntries(replyKeys.filter(k => k in data).map(k => [k,data[k]]));
-  removeLocal(":reply-values");
-  if (Date.now() >= replyExpiry || !saveLocal(":reply",lastReply)) return false;
+  removeLocal(replyDataKey);
+  if (Date.now() >= replyExpiry || !saveLocal(replyIdKey,lastReply)) return false;
   // 조회를 지원하는 웹 앱은 기기에 응답 본문을 남길 필요가 없습니다.
-  return serverLookup || saveLocal(":reply-values", JSON.stringify({id:lastReply,values:lastValues}));
+  return serverLookup || saveLocal(replyDataKey, JSON.stringify({id:lastReply,values:lastValues}));
 }
 
 function resetReply(message) {
@@ -208,15 +213,17 @@ function resetReply(message) {
   $("#reply-status").textContent = message;
   editState.textContent = "";
   $("#reply-storage").open = false;
-  $("#revise").hidden = $("#reply-storage").hidden = !lastReply;
+  revise.textContent = "이전 회신 수정";
+  revise.setAttribute("aria-expanded","false");
+  revise.hidden = $("#reply-storage").hidden = !lastReply;
   $("#attendance").hidden = Boolean(lastReply);
   toggleAttendance();
 }
 
 function clearReply(message) {
   lastReply = lastValues = null;
-  removeLocal(":reply");
-  removeLocal(":reply-values");
+  removeLocal(replyIdKey);
+  removeLocal(replyDataKey);
   resetReply(message);
 }
 
@@ -233,16 +240,15 @@ function fillReply(values) {
   toggleAttendance();
 }
 
-async function selectReplyMode(mode) {
+revise.onclick = async () => {
   if (Date.now() >= replyExpiry) return clearReply("이전 회신의 수정 기간이 지났습니다.");
+  if (revise.getAttribute("aria-expanded") === "true") {
+    return resetReply("이 브라우저에서 보낸 회신이 있어요.");
+  }
   resetReply("");
   const version = editVersion;
-  reply.elements.mode.value = mode;
-  if (mode === "new") {
-    $("#attendance").hidden = false;
-    editState.textContent = "새 회신으로 접수됩니다. 이 브라우저에서는 마지막 회신만 수정할 수 있어요.";
-    return;
-  }
+  revise.textContent = "수정 취소";
+  revise.setAttribute("aria-expanded","true");
   editState.textContent = "이전 회신을 불러오고 있어요.";
   try {
     // ID는 URL에 넣지 않고, 수정 요청이 있을 때만 전송합니다.
@@ -256,7 +262,7 @@ async function selectReplyMode(mode) {
     editState.textContent = "이전 내용을 불러오지 못했습니다. 다시 입력해 보내면 기존 회신이 새 내용으로 바뀝니다.";
   }
   $("#attendance").hidden = false;
-}
+};
 
 if (live) {
   $("#preview-note").hidden = true;
@@ -265,7 +271,7 @@ if (live) {
   if (Date.now() >= replyExpiry) clearReply("");
   if (lastReply) {
     try {
-      const cached = JSON.parse(readLocal(":reply-values"));
+      const cached = JSON.parse(readLocal(replyDataKey));
       if (cached?.id === lastReply) lastValues = cached.values;
     } catch {}
     resetReply("이 브라우저에서 보낸 회신이 있어요.");
@@ -285,7 +291,7 @@ if (live) {
   loadNotes();
 } else {
   try {
-    const saved = JSON.parse(sessionStorage.getItem("invitation.reply") || "{}");
+    const saved = JSON.parse(sessionStorage.getItem("invitation.reply.v2") || "{}");
     for (const [key, value] of Object.entries(saved)) {
       const field = reply.elements.namedItem(key);
       if (field) field.value = value;
@@ -299,7 +305,7 @@ if (live) {
 
 function preview(data) {
   if (data.action === "rsvp") {
-    sessionStorage.setItem("invitation.reply", JSON.stringify(data));
+    sessionStorage.setItem("invitation.reply.v2", JSON.stringify(data));
     return "이 탭에만 회신을 저장했습니다.";
   }
   notes.unshift({name:data.name,message:data.message});
@@ -312,7 +318,6 @@ for (const form of [guest,reply]) {
   const button = form.querySelector(".action");
   const feedback = form.querySelector(".feedback");
   let pendingId;
-  let pendingMode;
   if (!isReply) form.addEventListener("input", () => {
     pendingId = null;
     feedback.textContent = "";
@@ -346,11 +351,11 @@ for (const form of [guest,reply]) {
     let confirmation;
     try {
       if (live) {
-        if (!pendingId || pendingMode !== data.mode) {
-          pendingId = isReply && lastReply && data.mode === "edit" ? lastReply : randomId();
-          pendingMode = data.mode;
+        if (isReply && lastReply) data.id = lastReply;
+        else {
+          if (!pendingId) pendingId = randomId();
+          data.id = pendingId;
         }
-        data.id = pendingId;
         const result = await requestSheet(data);
         pendingId = null;
         if (isReply) {
