@@ -101,10 +101,11 @@ function toggleAttendance() {
   updateCounter();
 }
 reply.onchange = event => {
+  if (event.target.name === "mode") return selectReplyMode(event.target.value);
   if (event.target.name !== "attend") return;
   $("#reply-status").textContent = "";
   toggleAttendance();
-  const choices = $("#reply > .choices");
+  const choices = $("#attendance");
   if (choices.getBoundingClientRect().bottom > window.innerHeight - 180) {
     choices.scrollIntoView({block:"start"});
   }
@@ -178,11 +179,97 @@ async function loadNotes() {
   } finally { $("#refresh").disabled = false; }
 }
 
+// 기존 브라우저에 남아 있는 응답 ID는 계속 수정 키로 사용합니다.
+const replyExpiry = Date.parse("2027-06-14T00:00:00+09:00");
+const replyKeys = ["attend","side","name","count","meal","phone","companions","message"];
+const editState = $("#edit-state");
 let lastReply = readLocal(":reply");
+let lastValues = null;
+let editVersion = 0;
+
+function removeLocal(key) {
+  try { localStorage.removeItem(storageKey + key); } catch {}
+}
+
+function saveReply(data, serverLookup) {
+  lastReply = data.id;
+  lastValues = Object.fromEntries(replyKeys.filter(k => k in data).map(k => [k,data[k]]));
+  removeLocal(":reply-values");
+  if (Date.now() >= replyExpiry || !saveLocal(":reply",lastReply)) return false;
+  // 조회를 지원하는 웹 앱은 기기에 응답 본문을 남길 필요가 없습니다.
+  return serverLookup || saveLocal(":reply-values", JSON.stringify({id:lastReply,values:lastValues}));
+}
+
+function resetReply(message) {
+  editVersion++;
+  reply.reset();
+  $("#reply details").open = false;
+  $("#reply .feedback").textContent = "";
+  $("#reply-status").textContent = message;
+  editState.textContent = "";
+  $("#reply-storage").open = false;
+  $("#revise").hidden = $("#reply-storage").hidden = !lastReply;
+  $("#attendance").hidden = Boolean(lastReply);
+  toggleAttendance();
+}
+
+function clearReply(message) {
+  lastReply = lastValues = null;
+  removeLocal(":reply");
+  removeLocal(":reply-values");
+  resetReply(message);
+}
+
+$("#forget-reply").onclick = () => {
+  clearReply("이 브라우저의 수정 정보를 지웠습니다. 보낸 회신은 유지됩니다.");
+};
+
+function fillReply(values) {
+  if (!values || !["yes","no"].includes(values.attend) || !values.name) throw new Error();
+  for (const key of replyKeys) {
+    if (values[key] != null) reply.elements.namedItem(key).value = values[key];
+  }
+  $("#reply details").open = Boolean(values.phone || values.companions || values.message);
+  toggleAttendance();
+}
+
+async function selectReplyMode(mode) {
+  if (Date.now() >= replyExpiry) return clearReply("이전 회신의 수정 기간이 지났습니다.");
+  resetReply("");
+  const version = editVersion;
+  reply.elements.mode.value = mode;
+  if (mode === "new") {
+    $("#attendance").hidden = false;
+    editState.textContent = "새 회신으로 접수됩니다. 이 브라우저에서는 마지막 회신만 수정할 수 있어요.";
+    return;
+  }
+  editState.textContent = "이전 회신을 불러오고 있어요.";
+  try {
+    // ID는 URL에 넣지 않고, 수정 요청이 있을 때만 전송합니다.
+    const values = lastValues || (await requestSheet({action:"readReply",id:lastReply})).reply;
+    if (version !== editVersion) return;
+    fillReply(values);
+    lastValues = values;
+    editState.textContent = "이전 회신을 불러왔어요. 변경할 항목만 수정해 주세요.";
+  } catch {
+    if (version !== editVersion) return;
+    editState.textContent = "이전 내용을 불러오지 못했습니다. 다시 입력해 보내면 기존 회신이 새 내용으로 바뀝니다.";
+  }
+  $("#attendance").hidden = false;
+}
+
 if (live) {
   $("#preview-note").hidden = true;
   $("#guest-guide").textContent = "두 사람이 확인한 뒤 이름과 메시지가 공개됩니다.\n연락처 등 개인정보는 적지 말아 주세요.";
-  $("#revise").hidden = !lastReply;
+  $("#device-notice").hidden = false;
+  if (Date.now() >= replyExpiry) clearReply("");
+  if (lastReply) {
+    try {
+      const cached = JSON.parse(readLocal(":reply-values"));
+      if (cached?.id === lastReply) lastValues = cached.values;
+    } catch {}
+    resetReply("이 브라우저에서 보낸 회신이 있어요.");
+  }
   $("#rsvp-notice").hidden = false;
   $("#reply .action").textContent = "정보 수집·이용에 동의하고 회신하기";
   // 입력 중 엔터 키로 의도치 않게 동의 및 회신하는 것을 방지합니다.
@@ -191,7 +278,6 @@ if (live) {
       event.preventDefault();
     }
   });
-  if (lastReply) $("#reply-status").textContent = "이미 회신하셨어요. 아래에서 수정할 수 있습니다.";
   $("#guest .consent").hidden = false;
   guest.elements.consent.required = true;
   $("#refresh").hidden = false;
@@ -265,25 +351,20 @@ for (const form of [guest,reply]) {
           pendingMode = data.mode;
         }
         data.id = pendingId;
-        await requestSheet(data);
+        const result = await requestSheet(data);
         pendingId = null;
         if (isReply) {
-          lastReply = data.id;
-          const stored = saveLocal(":reply",lastReply);
-          $("#revise").hidden = false;
-          confirmation = stored ? "참석 여부를 전달했습니다. 감사합니다." : "회신 완료. 페이지를 닫으면 수정할 수 없습니다.";
+          const stored = saveReply(data, result.canReadReply === true);
+          confirmation = stored ? "참석 여부를 전달했습니다. 감사합니다." : "회신 완료. 페이지를 닫으면 이전 내용을 불러오지 못할 수 있습니다.";
         } else {
           confirmation = "메시지를 전달했습니다. 확인 후 공개됩니다.";
         }
       } else confirmation = preview(data);
       feedback.textContent = "";
       if (isReply) {
-        if (live) form.reset();
-        $("#reply details").open = false;
-        toggleAttendance();
-        const status = $("#reply-status");
-        status.textContent = confirmation;
-        status.focus({preventScroll:true});
+        if (live) resetReply(confirmation);
+        else $("#reply-status").textContent = confirmation;
+        $("#reply-status").focus({preventScroll:true});
         reply.scrollIntoView({block:"center"});
       } else {
         form.reset();

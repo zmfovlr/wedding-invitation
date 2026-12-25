@@ -183,9 +183,16 @@ form .action,#guest-toggle {width:100%;margin:0;padding:15px 8px;border-radius:4
 #rsvp-notice {margin:0 0 14px;font-size:12px;line-height:1.7;text-align:center;text-wrap:balance;color:#69574d}
 @container (max-width:350px) {#rsvp-notice br {display:none}}
 #reply-fields .action {font-size:clamp(13px,3.6cqw,14px);letter-spacing:.03em}
-#revise {padding-bottom:16px;border-bottom:1px solid var(--line)}
-#revise p {font-size:12px;margin-top:6px}
-#revise:has([value=new]:checked) p {display:none}
+#reply #revise {margin-bottom:18px}
+#edit-state:not(:empty) {font-size:13px;line-height:1.8;margin:0 0 16px;color:#ffe9ce}
+#device-notice {font-size:12px;color:#69574d;text-align:center;line-height:1.7;margin:-6px 0 16px;text-wrap:balance}
+#reply-storage {margin:12px auto 0;text-align:center;font-size:12px;border:none}
+#reply-storage summary {display:inline-block;padding:12px;color:inherit;font:inherit;letter-spacing:normal}
+#reply-storage summary::after {margin:4px 0 0 10px}
+#reply-storage p {padding:0 12px;font-size:12px}
+#forget-reply {text-decoration:underline;text-underline-offset:4px}
+#reply #attendance label {cursor:pointer}
+#reply:has(#revise:not([hidden])) #attendance label {min-height:48px}
 
 /* 축하 메시지 */
 #guest-toggle {display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.6;scroll-margin-top:16px;border:1px solid var(--wine)}
