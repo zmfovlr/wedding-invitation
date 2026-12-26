@@ -63,7 +63,7 @@ document.querySelectorAll("[data-photo], [data-art], [data-bg]").forEach(slot =>
   if (!path) return;
   const image = new Image();
   image.alt = slot.getAttribute("aria-label") || "";
-  if (photo === "venue" || photo === "weddingCar" || photo === "guestbookFilm") {
+  if (photo === "venue" || photo === "weddingCar" || photo === "guestbookFilm" || photo?.startsWith("gallery.")) {
     image.loading = "lazy";
     image.src = path;
     slot.replaceChildren(image);
@@ -297,13 +297,20 @@ function renderNotes(page = 1) {
   notePage = Math.max(1, Math.min(page, total));
   const start = (notePage - 1) * notesPerPage;
   const list = $("#notes");
+  window.noteBorders?.disconnect();
   list.replaceChildren();
   notes.slice(start, start + notesPerPage).forEach(({name, message, id}, index) => {
     const card = document.createElement("div");
     card.className = "note";
     const path = images.cards[(start + index) % images.cards.length];
     if (path) card.style.backgroundImage = 'url("' + path + '")';
-    card.textContent = message + "\n\n— " + name;
+    const text = document.createElement("p");
+    text.textContent = message;
+    const signature = document.createElement("span");
+    signature.className = "note-signature";
+    signature.textContent = "— " + name;
+    card.append(text, signature);
+    window.noteBorders?.decorate(card, id || JSON.stringify([name, message]));
     const secret = id && (guestKeys.get(id) || readLocal(guestKey(id)));
     if (id && (!live || secret)) addDeleteButton(card, id, secret);
     list.append(card);

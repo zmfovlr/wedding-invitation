@@ -24,7 +24,13 @@ const images = {
   guestbookFilm: "images/guestbook-film.webp", // 축하 메시지 제목 위 필름 (3:2)
   cards: ["", "", "", ""], // 방명록 메시지 카드 배경
   momentsBg: "images/momentsBg.webp?v=sage1",        // 사진첩 배경
-  gallery: ["images/portrait.webp?v=sage1", "images/bride.webp?v=sage1", "images/groom.webp?v=sage1", "images/garden.webp?v=sage1"], // 위, 왼쪽, 오른쪽, 아래 (3:2, 3:4, 3:4, 3:2)
+  gallery: [ // 세로 사진 5장, 위에서 아래로 각 줄의 왼쪽부터
+    "images/moments/smile.jpg",
+    "images/moments/sunlight.jpg",
+    "images/moments/rings.jpg",
+    "images/moments/clock.jpg",
+    "images/moments/walk.jpg"
+  ],
   thanks: "images/thanks.webp?v=portraits1"     // 감사 인사 (투명 배경)
 };
 

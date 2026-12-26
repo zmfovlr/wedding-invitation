@@ -121,17 +121,29 @@ h3 {color:var(--bronze);font-weight:500;margin-bottom:6px}
 .location {padding-bottom:32px}
 [data-photo=weddingCar] {margin:32px -6.25cqw 0;aspect-ratio:40/21;background:none;box-shadow:none}
 [data-photo=weddingCar] img {object-fit:contain}
-.note {white-space:pre-wrap;overflow-wrap:anywhere;padding:24px 14px;background:var(--linen) center/100% 100% no-repeat;color:var(--pine);border:1px solid var(--antique-gold);align-self:start;transform:rotate(-2deg);font-size:13px}
-.note:nth-child(even) {border-color:var(--dusty-rose);transform:rotate(2deg);margin-top:16px}
-.note-actions {display:flex;flex-wrap:wrap;justify-content:center;margin:12px -6px -12px;border-top:1px solid #7d836d55;font:500 12px/1.5 var(--sans)}
+.note {
+  position:relative;isolation:isolate;min-width:0;min-height:clamp(130px,34cqw,145px);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:26px 14px 25px;overflow-wrap:anywhere;color:#413b30;
+  font:400 clamp(13px,3.55cqw,15px)/1.65 var(--serif);letter-spacing:.01em;
+  background:#fffdf7 center/100% 100% no-repeat;box-shadow:0 1px 2px #72543919,0 2px 6px #72543908;
+}
+.note p {max-width:100%;white-space:pre-wrap;text-wrap:pretty}
+.note-signature {max-width:100%;margin-top:10px;font-size:.9em;color:#7b6246;line-height:1.4}
+.note-border {position:absolute;inset:0;width:100%;height:100%;color:#906638;overflow:visible;z-index:-1;pointer-events:none}
+.note[data-border=corner] {padding-block:32px}
+.note[data-border=ribbon] {padding-block:33px 20px}
+.note[data-border=heart] {padding-bottom:30px}
+.note-actions {display:flex;flex-wrap:wrap;justify-content:center;align-self:stretch;margin:12px 0 -6px;border-top:1px solid #7d836d55;font:500 12px/1.5 var(--sans)}
 .note-actions span {flex-basis:100%;margin-top:10px}
 .note-actions button {min-width:44px;color:var(--ink)}
 .note-actions button:last-child {color:var(--rose-ink);text-decoration:underline;text-underline-offset:4px}
 .note-actions button:disabled {opacity:.6}
-.gallery {display:grid;grid-template-columns:1fr 1fr;gap:38px 14px;margin:66px 4px 20px}
-.gallery div {aspect-ratio:3/4;outline:5px solid var(--linen);box-shadow:0 3px 14px #493d2c29}
-.gallery div:first-child,.gallery div:last-child {grid-column:span 2;aspect-ratio:3/2}
-.gallery div:nth-child(2) {transform:translateY(12px)}
+.gallery {display:grid;grid-template-columns:1fr 1fr;gap:34px 22px;margin:52px 3cqw 32px}
+.gallery div {aspect-ratio:853/1280;outline:6px solid var(--linen);box-shadow:0 8px 20px #4b3c2c4d;transform:rotate(-2deg)}
+.gallery div:first-child {grid-column:span 2;width:70%;justify-self:center}
+.gallery div:nth-child(2),.gallery div:last-child {transform:translateY(7px) rotate(2deg)}
+.gallery div img {object-fit:contain}
 .gallery + em {color:var(--pine);font:italic 500 12px/1.5 var(--italic);letter-spacing:.21em}
 footer em {font-style:normal;letter-spacing:min(.9cqw,4px);font-size:10px}
 footer i {font:italic 400 11px var(--italic)}
@@ -154,13 +166,6 @@ input[type=radio] {width:18px;height:18px;margin:0}
 #invitation {background-blend-mode:soft-light;background-color:#58634d}
 #invitation .couple {margin:48px 0 36px}
 #moments {background-color:var(--ivory);background-size:100% 100%}
-.gallery {margin-inline:3cqw;gap:42px 22px}
-.gallery div {outline:6px solid var(--linen);box-shadow:0 8px 20px #4b3c2c4d}
-.gallery div:first-child {transform:rotate(-2deg)}
-.gallery div:nth-child(2) {transform:translateY(9px) rotate(2deg)}
-.gallery div:nth-child(3) {transform:rotate(-2deg)}
-.gallery div:last-child {transform:rotate(1deg)}
-.gallery div:last-child img {object-position:50% 100%}
 [data-art=rings] {position:relative;width:54%;margin:0 auto 28px;mix-blend-mode:multiply;mask-image:radial-gradient(closest-side,black 70%,transparent)}
 [data-art=rings]:empty {display:none}
 #accounts {padding-top:36px}
@@ -237,8 +242,12 @@ form .action,#guest-toggle {width:100%;margin:0;padding:15px 8px;border-radius:4
 #guest .feedback {margin-bottom:12px}
 #guest-confirmation:not(:empty) {margin-top:14px;text-align:center;color:var(--pine);font-size:13px}
 .guest-board {margin:32px 0 10px}
-#notes {display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start;scroll-margin-block:16px}
-#notes:not(:empty) {padding:24px 14px;background:var(--ivory);box-shadow:0 6px 20px #493d2c20}
+#notes {display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;align-content:start;scroll-margin-block:16px}
+#notes:not(:empty) {padding:16px 12px;background:#efe8dc}
+@container (max-width:380px) {
+  #notes:not(:empty) {padding:14px 8px;gap:12px 9px;margin-inline:-2cqw}
+  .note {padding-inline:12px;font-size:13px}
+}
 #guest-state:not(:empty) {padding:0 8px 20px}
 #note-pages {margin:20px auto 0;justify-content:center;gap:0;letter-spacing:0}
 #note-pages button {flex:0 1 44px;min-width:0;font:400 16px/1 Georgia,serif;font-variant-numeric:tabular-nums}
