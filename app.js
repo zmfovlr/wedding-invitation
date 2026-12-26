@@ -301,7 +301,7 @@ function renderNotes(page = 1) {
   list.replaceChildren();
   notes.slice(start, start + notesPerPage).forEach(({name, message, id}, index) => {
     const card = document.createElement("div");
-    card.className = "note";
+    card.className = message.length > 70 ? "note note-wide" : "note";
     const path = images.cards[(start + index) % images.cards.length];
     if (path) card.style.backgroundImage = 'url("' + path + '")';
     const text = document.createElement("p");

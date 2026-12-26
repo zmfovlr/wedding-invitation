@@ -94,8 +94,11 @@ window.noteBorders = (() => {
     if (svg.dataset.size === key) return;
     svg.dataset.size = key;
     // Reserve at most 17px per side in the 36px gutter, even on tall messages.
-    const tilt = Number(svg.dataset.tilt) * Math.min(1, 150 / h);
-    svg.parentElement.style.transform = `rotate(${tilt}deg)`;
+    // Full rows also need to keep their corners within half the 10cqw row gap.
+    const card = svg.parentElement;
+    const scale = card.classList.contains("note-wide") ? 0.4 : 1;
+    const tilt = Number(svg.dataset.tilt) * Math.min(scale, 150 / h);
+    card.style.transform = `rotate(${tilt}deg)`;
     svg.setAttribute("viewBox", "0 0 " + w + " " + h);
     svg.replaceChildren();
     let state = seed * 171 + 33;

@@ -128,6 +128,7 @@ h3 {color:var(--bronze);font-weight:500;margin-bottom:6px}
   font:400 clamp(13px,3.55cqw,15px)/1.65 var(--serif);letter-spacing:.01em;
   background:#fffdf7 center/100% 100% no-repeat;box-shadow:0 1px 2px #72543919,0 2px 6px #72543908;
 }
+.note-wide {grid-column:1 / -1;padding-inline:6cqw}
 .note p {max-width:100%;white-space:pre-wrap;text-wrap:pretty}
 .note-signature {max-width:100%;margin-top:10px;font-size:.9em;color:#7b6246;line-height:1.4}
 .note-border {position:absolute;inset:0;width:100%;height:100%;color:#906638;overflow:visible;z-index:-1;pointer-events:none}
@@ -248,7 +249,8 @@ form .action,#guest-toggle {width:100%;margin:0;padding:15px 8px;border-radius:4
 #notes:not(:empty) {padding:6cqw 20px;margin-inline:-4.75cqw;background:#efe8dc}
 @container (max-width:380px) {
   #notes:not(:empty) {margin-inline:-6.25cqw;padding-inline:18px}
-  .note {padding-inline:12px;font-size:13px}
+  .note {font-size:13px}
+  .note:not(.note-wide) {padding-inline:12px}
 }
 #guest-state:not(:empty) {padding:0 8px 20px}
 #note-pages {margin:20px auto 0;justify-content:center;gap:0;letter-spacing:0}
