@@ -20,6 +20,7 @@ const images = {
   table: "",            // 모시는 글 오른쪽 아래
   venue: "images/ELORA-Walk-In.webp",             // 예식장 입장 (3:2)
   map: "images/elora-map.png", // 공식 청첩장용 약도 (원본 비율)
+  weddingCar: "images/wedding-car.webp", // 오시는 길 하단 웨딩카 (40:21)
   guestbookBg: "images/guestbookBg.webp?v=sage1",      // 방명록 배경
   cards: ["", "", "", ""], // 방명록 메시지 카드 배경
   momentsBg: "images/momentsBg.webp?v=sage1",        // 사진첩 배경
