@@ -56,7 +56,7 @@ img {width:100%;display:block}
 header {padding-bottom:50px}
 header .label {color:var(--pine);font-size:min(3.08cqw,12px);letter-spacing:.45em}
 .welcome {margin:2cqw 0 5cqw;color:var(--bronze);font:italic 400 min(3.08cqw,12px)/1.5 var(--italic);letter-spacing:.3em}
-[data-photo=cover] {width:88%;margin:auto;aspect-ratio:2/3}
+[data-photo=cover] {width:70.4%;margin:auto;aspect-ratio:2/3}
 :is([data-photo=cover],[data-photo=couple],[data-photo=thanks]) img {object-fit:contain;filter:drop-shadow(0 5px 8px #52392014)}
 .intro {font-size:12px;line-height:2;letter-spacing:.35em;margin:7cqw 0 24px;color:var(--muted)}
 h1 {color:var(--pine);font-size:26px;letter-spacing:.15em;padding-left:.15em;line-height:1.5}
@@ -78,7 +78,7 @@ h1 i {display:block;font:italic 400 12px/1.5 var(--italic);letter-spacing:.16px;
 .couple b,.location strong {font-weight:500}
 .rsvp p,.location {font-size:13px;line-height:2}
 #accounts>p {font-size:12px}
-[data-photo=couple] {width:100%;aspect-ratio:1439/1757;margin:auto}
+[data-photo=couple] {width:80%;aspect-ratio:1439/1757;margin:auto}
 [data-art=candle] {right:-4%;top:38%;width:26%}
 [data-art=flowers] {bottom:-5%;left:-7%;width:30%}
 [data-art=table] {bottom:-10%;right:-5%;width:36%}
@@ -123,7 +123,7 @@ h3 {color:var(--bronze);font-weight:500;margin-bottom:6px}
 footer em {font-style:normal;letter-spacing:min(.9cqw,4px);font-size:10px}
 footer i {font:italic 400 11px var(--italic)}
 footer {background:var(--ivory);color:var(--pine);border-top:1px solid var(--champagne)}
-[data-photo=thanks] {width:94%;aspect-ratio:1334/1179;margin:0 auto 44px}
+[data-photo=thanks] {width:75.2%;aspect-ratio:1334/1179;margin:0 auto 44px}
 footer h2 {line-height:39px;letter-spacing:.16px;margin:0 0 44px}
 footer p {margin:18px 0 40px;font-size:16px;letter-spacing:.2em;line-height:24px;}
 fieldset {border:0;padding:0}
