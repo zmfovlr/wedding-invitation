@@ -6,7 +6,7 @@ const sheetsUrl = "https://script.google.com/macros/s/AKfycbys7FV-kmEo-W6dynlyOH
 // 빈 값이면 사진 공간만 유지하고, 장식과 배경은 표시하지 않습니다.
 const images = {
   top: "",              // 상단 장식 (투명 PNG, 2.2:1)
-  curtain: "",          // 양옆 커튼 (투명 PNG, 1:1)
+  curtain: "images/cover-curtains.png", // 표지 앞 커튼 (원본 윤곽은 cover-curtains-mask.svg)
   cover: "images/cover.webp?v=portraits1",      // 표지 (2:3, 제목 아래)
   date: "",             // 날짜 카드 전체 (7:10, 설정 시 날짜 텍스트 대체)
   dateFrame: "images/date-frame-lace.webp", // 날짜 카드 바탕

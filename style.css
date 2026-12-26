@@ -51,7 +51,16 @@ img {width:100%;display:block}
 [data-photo]:has(img) {box-shadow:none;background:none}
 [data-photo] img {height:100%;object-fit:cover;position:absolute;inset:0}
 [data-art=top] {width:100%;top:-3cqw;z-index:3}
-[data-art=curtain] {width:120%;left:-10%;top:0}
+.cover-scene {position:relative;isolation:isolate}
+[data-art=curtain] {inset:-2% 5% -4%;filter:drop-shadow(0 3px 3px #52392018)}
+[data-art=curtain] img {height:100%}
+[data-art=curtain] img[src*="cover-curtains.png"] {
+  -webkit-mask:url("images/cover-curtains-mask.svg") center/100% 100% no-repeat;
+  mask:url("images/cover-curtains-mask.svg") center/100% 100% no-repeat;
+}
+@supports not ((mask-image:url("")) or (-webkit-mask-image:url(""))) {
+  [data-art=curtain] img[src*="cover-curtains.png"] {display:none}
+}
 .stage {position:relative;padding-top:10cqw}
 header {padding-bottom:50px}
 header .label {color:var(--pine);font-size:min(3.08cqw,12px);letter-spacing:.45em}
