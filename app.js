@@ -63,6 +63,12 @@ document.querySelectorAll("[data-photo], [data-art], [data-bg]").forEach(slot =>
   if (!path) return;
   const image = new Image();
   image.alt = slot.getAttribute("aria-label") || "";
+  if (photo === "venue") {
+    image.loading = "lazy";
+    image.src = path;
+    slot.replaceChildren(image);
+    return;
+  }
   image.onload = () => {
     if (bg) slot.style.backgroundImage = 'url("' + image.src + '")';
     else if (photo === "map") {

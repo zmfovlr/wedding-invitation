@@ -92,7 +92,7 @@ summary::after {float:right;margin:7px}
 details[open] summary::after {transform:rotate(225deg)}
 details p {font-size:13px;padding-bottom:14px}
 details button {margin-left:12px}
-[data-photo=venue] {margin:44px 0}
+[data-photo=venue] {margin:26px 0;aspect-ratio:3/2}
 .location h2 {letter-spacing:.02em;margin:8px 0}
 .copy {color:var(--pine);letter-spacing:.2em;font-size:13px}
 .copy::before {content:"";display:inline-block;width:8px;height:10px;border:1px solid;box-shadow:-3px -3px 0 -1px var(--paper),-3px -3px;margin-right:9px}
@@ -148,7 +148,6 @@ input[type=radio] {width:18px;height:18px;margin:0}
 .gallery div:nth-child(3) {transform:rotate(-2deg)}
 .gallery div:last-child {transform:rotate(1deg)}
 .gallery div:last-child img {object-position:50% 100%}
-[data-photo=venue]:has(img) {aspect-ratio:1;mask-image:radial-gradient(ellipse closest-side,#000 74%,transparent 101%);margin:26px 0}
 [data-art=rings] {position:relative;width:54%;margin:0 auto 28px;mix-blend-mode:multiply;mask-image:radial-gradient(closest-side,black 70%,transparent)}
 [data-art=rings]:empty {display:none}
 #accounts {padding-top:36px}
