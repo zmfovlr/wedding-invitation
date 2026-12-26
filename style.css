@@ -1,6 +1,11 @@
 @font-face {font-family:"Great Vibes";src:url("fonts/greatvibes.woff") format("woff");font-display:swap}
-@font-face {font-family:"Gowun Batang";src:url("fonts/gowunbatang.woff") format("woff");font-display:swap}
-@font-face {font-family:"Noto Sans KR";src:url("fonts/notosanskr.woff") format("woff");font-weight:100 900;font-display:swap}
+/* 청첩장 문구와 자모는 기본 파일에, 나머지 한글은 사용 빈도별로 나눠 필요할 때 불러옵니다. */
+@font-face {font-family:"Gowun Batang";src:url("fonts/gowunbatang-core.woff2") format("woff2");font-display:swap}
+@font-face {font-family:"Gowun Batang Common";src:url("fonts/gowunbatang-common.woff2") format("woff2");unicode-range:U+AC00-D7A3;font-display:swap}
+@font-face {font-family:"Gowun Batang Extra";src:url("fonts/gowunbatang-extra.woff2") format("woff2");unicode-range:U+AC00-D7A3;font-display:swap}
+@font-face {font-family:"Noto Sans KR";src:url("fonts/notosanskr-core.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face {font-family:"Noto Sans KR Common";src:url("fonts/notosanskr-common.woff2") format("woff2");font-weight:100 900;unicode-range:U+AC00-D7A3;font-display:swap}
+@font-face {font-family:"Noto Sans KR Extra";src:url("fonts/notosanskr-extra.woff2") format("woff2");font-weight:100 900;unicode-range:U+AC00-D7A3;font-display:swap}
 @font-face {font-family:"Cormorant Garamond";src:url("fonts/cormorantgaramond.woff") format("woff");font-weight:300 700;font-style:italic;font-display:swap}
 :root {
   /* 정원 예식 팔레트 */
@@ -21,9 +26,9 @@
   --muted:#6e6156;
   --line:#d7c9b5;
   --selected:#e4e9db;
-  --sans:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+  --sans:"Noto Sans KR","Noto Sans KR Common","Noto Sans KR Extra","Apple SD Gothic Neo",sans-serif;
   --italic:"Cormorant Garamond",Georgia,serif;
-  --serif:"Gowun Batang",Georgia,"Times New Roman","AppleMyungjo","Noto Serif CJK KR",Batang,serif;
+  --serif:"Gowun Batang","Gowun Batang Common","Gowun Batang Extra",Georgia,"Times New Roman","AppleMyungjo","Noto Serif CJK KR",Batang,serif;
 }
 * {box-sizing:border-box}
 body {margin:0;background:var(--taupe) center top/720px 980px;color:var(--ink);font:300 14px/2 var(--sans);letter-spacing:.16px;word-break:keep-all}
