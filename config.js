@@ -21,7 +21,7 @@ const images = {
   venue: "images/ELORA-Walk-In.webp",             // 예식장 입장 (3:2)
   map: "images/elora-map.png", // 공식 청첩장용 약도 (원본 비율)
   weddingCar: "images/wedding-car.webp", // 오시는 길 하단 웨딩카 (40:21)
-  guestbookBg: "images/guestbookBg.webp?v=sage1",      // 방명록 배경
+  guestbookFilm: "images/guestbook-film.webp", // 축하 메시지 하단 필름 (3:2)
   cards: ["", "", "", ""], // 방명록 메시지 카드 배경
   momentsBg: "images/momentsBg.webp?v=sage1",        // 사진첩 배경
   gallery: ["images/portrait.webp?v=sage1", "images/bride.webp?v=sage1", "images/groom.webp?v=sage1", "images/garden.webp?v=sage1"], // 위, 왼쪽, 오른쪽, 아래 (3:2, 3:4, 3:4, 3:2)

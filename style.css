@@ -235,11 +235,13 @@ form .action,#guest-toggle {width:100%;margin:0;padding:15px 8px;border-radius:4
 #guest .action {font-size:clamp(12px,3.6cqw,14px);letter-spacing:0;text-wrap:balance}
 #guest .feedback {margin-bottom:12px}
 #guest-confirmation:not(:empty) {margin-top:14px;text-align:center;color:var(--pine);font-size:13px}
-.guest-board {margin-top:32px;background-position:center bottom;background-color:var(--ivory);padding:34px 14px 34cqw;margin-bottom:10px;box-shadow:0 6px 20px #493d2c20}
+.guest-board {margin:32px 0 10px}
 #notes {display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
-#notes:not(:empty) {min-height:80cqw}
-.guest-board:has(#notes:empty) {background-size:100% auto;padding:0 0 30cqw}
-#guest-state:not(:empty) {padding:22px 8px 34px;background:linear-gradient(#faf6eeef 0%,#faf6eee6 52%,transparent)}
+#notes:not(:empty) {padding:24px 14px;background:var(--ivory);box-shadow:0 6px 20px #493d2c20}
+#guest-state:not(:empty) {padding:0 8px 20px}
+#notes:not(:empty) + [data-photo=guestbookFilm] {margin-top:28px}
+[data-photo=guestbookFilm] {aspect-ratio:3/2;background:none;box-shadow:none}
+[data-photo=guestbookFilm] img {object-fit:contain;filter:drop-shadow(0 4px 6px #493d2c1a)}
 
 /* Save the Date 아래 달력과 카운트다운 */
 #countdown {width:82%;margin:11cqw auto 5cqw;color:var(--pine);scroll-margin-top:22px}
