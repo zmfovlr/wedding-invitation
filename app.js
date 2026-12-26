@@ -567,6 +567,7 @@ for (const form of [guest,reply]) {
       } else confirmation = preview(data);
       feedback.textContent = "";
       if (isReply) {
+        $("#rsvp-reminder").hidden = true;
         if (live) resetReply(confirmation);
         else $("#reply-status").textContent = confirmation;
         $("#reply-status").focus({preventScroll:true});
@@ -592,3 +593,57 @@ for (const form of [guest,reply]) {
     }
   };
 }
+
+// 회신 정보와 별개로 안내를 닫은 탭만 기억합니다.
+function setupReplyReminder() {
+  const card = $("#rsvp-reminder");
+  const dismissKey = previewReplyKey + ".dismissed";
+  const wedding = Date.parse($("#date time").dateTime);
+  const names = $("header h1");
+  const section = $("#rsvp");
+  const thanks = $("#thanks");
+  let dismissed = false;
+  try {
+    dismissed = !!sessionStorage.getItem(dismissKey) || (!live && !!sessionStorage.getItem(previewReplyKey));
+  } catch {}
+
+  function inView(element) {
+    const bounds = element.getBoundingClientRect();
+    return bounds.top < window.innerHeight && bounds.bottom > 0;
+  }
+
+  function update() {
+    if (dismissed || lastReply || Date.now() >= wedding) {
+      card.hidden = true;
+      return;
+    }
+    // 표지의 이름과 회신·방명록 입력란, 마지막 감사 인사를 가리지 않습니다.
+    card.hidden = names.getBoundingClientRect().bottom > window.innerHeight - 150 ||
+      inView(section) || inView(guest) || inView(thanks);
+  }
+
+  function dismiss() {
+    dismissed = true;
+    card.hidden = true;
+    try { sessionStorage.setItem(dismissKey, "1"); } catch {}
+  }
+  $("#reminder-close").onclick = dismiss;
+  card.querySelector("a").onclick = event => {
+    event.preventDefault();
+    const choices = $("#attendance");
+    dismissed = true;
+    card.hidden = true;
+    choices.focus({preventScroll:true});
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    choices.scrollIntoView({block:"center", behavior:reduceMotion ? "auto" : "smooth"});
+  };
+  window.addEventListener("scroll", update, {passive:true});
+  window.addEventListener("resize", update);
+  window.addEventListener("pageshow", update);
+  window.addEventListener("storage", event => {
+    if (event.key === storageKey + replyIdKey && event.newValue) dismiss();
+  });
+  guestToggle.addEventListener("click", update);
+  update();
+}
+setupReplyReminder();
