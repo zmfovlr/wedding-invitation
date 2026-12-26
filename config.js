@@ -18,7 +18,7 @@ const images = {
   candle: "",           // 모시는 글 오른쪽
   flowers: "",          // 모시는 글 왼쪽 아래
   table: "",            // 모시는 글 오른쪽 아래
-  venue: "images/ELORA-Walk-In.gif",             // 예식장 입장 (3:2)
+  venue: "images/ELORA-Walk-In.webp",             // 예식장 입장 (3:2)
   map: "images/elora-map.png", // 공식 청첩장용 약도 (원본 비율)
   guestbookBg: "images/guestbookBg.webp?v=sage1",      // 방명록 배경
   cards: ["", "", "", ""], // 방명록 메시지 카드 배경
