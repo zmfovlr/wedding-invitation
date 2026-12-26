@@ -3,7 +3,7 @@
 // Keep the ink strokes at a constant width as messages wrap and the card changes height.
 window.noteBorders = (() => {
   if (!window.ResizeObserver) return;
-  const styles = ["plain", "corner", "ribbon", "heart"];
+  const styles = ["plain", "corner", "ribbon", "heart", "arch", "stitch", "rings"];
   const observer = new ResizeObserver((entries) => {
     for (const { target } of entries) {
       drawBorder(target, Number(target.dataset.style), Number(target.dataset.seed));
@@ -22,6 +22,8 @@ window.noteBorders = (() => {
     svg.setAttribute("stroke", "currentColor");
     svg.setAttribute("stroke-linecap", "round");
     svg.setAttribute("stroke-linejoin", "round");
+    // Mix the ID separately for the tilt, in tenths of a degree from -13 to +13.
+    svg.dataset.tilt = ((Math.imul(seed, 0x9e3779b1) >>> 0) % 261 - 130) / 10;
     svg.dataset.style = style;
     svg.dataset.seed = seed % 65536;
     card.append(svg);
@@ -91,6 +93,9 @@ window.noteBorders = (() => {
     const key = [w, h, i, seed].join();
     if (svg.dataset.size === key) return;
     svg.dataset.size = key;
+    // Reserve at most 17px per side in the 36px gutter, even on tall messages.
+    const tilt = Number(svg.dataset.tilt) * Math.min(1, 150 / h);
+    svg.parentElement.style.transform = `rotate(${tilt}deg)`;
     svg.setAttribute("viewBox", "0 0 " + w + " " + h);
     svg.replaceChildren();
     let state = seed * 171 + 33;
@@ -99,12 +104,21 @@ window.noteBorders = (() => {
       return state / 2147483647;
     }
     const n = (x) => Math.round(x * 100) / 100;
+    let layer = svg;
+    function group(transform, draw) {
+      const parent = layer;
+      layer = document.createElementNS(NS, "g");
+      if (transform) layer.setAttribute("transform", transform);
+      parent.append(layer);
+      draw();
+      layer = parent;
+    }
     function pen(d, width = 0.72, alpha = 0.9) {
       const path = document.createElementNS(NS, "path");
       path.setAttribute("d", d);
       path.setAttribute("stroke-width", width);
       path.setAttribute("opacity", alpha);
-      svg.append(path);
+      layer.append(path);
       return path;
     }
     // A pair of ink contours and an occasional stray fibre follow each pencil line.
@@ -200,7 +214,7 @@ window.noteBorders = (() => {
       );
       for (const p of [...svg.children].slice(j))
         p.setAttribute("transform", "translate(" + mid + " 12) rotate(-4)");
-    } else {
+    } else if (i === 3) {
       cord("M5 8 Q" + mid + " 15 " + (w - 5) + " 8", 2.05, 4.5, 0.73);
       cord("M5 " + (b - 4) + " Q" + (mid - 26) + " " + (b + 0.7) + " " + (mid - 9) + " " + (b - 3), 1.7, 4, 0.68);
       cord(
@@ -210,7 +224,7 @@ window.noteBorders = (() => {
         0.68,
       );
       const j = svg.children.length;
-      cord("M-9 -2 C-12 -10 -6 -14 0 -7 C7 -15 14 -8 6 -2 L0 3 Q-5 0 -9 -2", 1.37, 3.5, 0.72);
+      cord("M-9 -2 C-12 -10 -6 -14 0 -7 C7 -15 14 -8 6 -2 Q3 1 0 3 Q-5 0 -9 -2", 1.37, 3.5, 0.72);
       for (const p of [...svg.children].slice(j))
         p.setAttribute("transform", "translate(" + mid + " " + (b - 1) + ") rotate(5)");
       pen(
@@ -230,6 +244,58 @@ window.noteBorders = (() => {
           "l-4 2 4 2",
         0.67,
       );
+    } else if (i === 4) {
+      // An arched cord with a small olive sprig.
+      cord(
+        `M${mid-14} 12 C27 15 8 23 8 43 Q9 ${h*.57} 8 ${b-5}
+         Q8 ${b} 13 ${b} Q${mid} ${b+1} ${r-6} ${b} Q${r} ${b} ${r} ${b-6}
+         Q${r-1} ${h*.56} ${r} 43 C${r} 24 ${w-27} 15 ${mid+14} 12`,
+        1.44, 4.3, .66,
+      );
+      group(`translate(${mid} 12)`, () => {
+        pen(
+          "M-16 0 Q-8 4 0 1 Q8 -2 15 -1 M-7 2 Q-12 -1 -11 -6 Q-5 -4 -7 2 " +
+          "M-3 2 Q-8 1 -14 8 Q-7 9 -3 2 M0 1 Q-6 -2 -5 -8 Q1 -6 0 1 " +
+          "M2 0 Q5 6 12 5 Q10 -1 2 0 M4 0 Q6 -6 12 -7 Q10 -1 4 0", .98, .96,
+        );
+        pen("M-7 2l-3 -6 M-4 2l-8 5 M0 1l-4 -7 M2 0l8 4 M4 0l6 -5", .6, .8);
+      });
+    } else if (i === 5) {
+      // Cross stitches hold the cord at the corners.
+      for (const angle of [0, 180]) {
+        group(`rotate(${angle} ${mid} ${h/2})`, () => {
+          cord(`M14 9 Q${mid-3} 10 ${w-14} 9`, 1.64, 4, .72);
+          let seam = "";
+          const count = Math.round((h-28)/7), step = (h-28)/count;
+          for (let k = 0; k < count; k++) {
+            seam += ` M${n(8.7+random()*.65)} ${n(15+step*k)} q-.35 2 ${n(random()*.5-.25)} ${n(step*.58)}`;
+          }
+          pen(seam, 1.08, .8);
+          for (const x of [9, w-9]) {
+            group(`translate(${x} 9) rotate(${n(random()*9-4.5)})`, () => {
+              cord("M-4.5 -4 Q0 1 4.3 4.7", 1.48, 3.6, .7);
+              cord("M-4.1 4.5 Q1 .5 4.4 -4.5", 1.46, 3.6, .7);
+              pen("M-5 -5l.9 .4 M-5 5l.6 -.3 M5 -5l-.65 .3 M5 5l-.6 -.35", 1.6, .8);
+            });
+          }
+        });
+      }
+    } else if (i === 6) {
+      // Two interlocking rings with open space along the sides.
+      for (const transform of ["", `translate(${w} 0) scale(-1 1)`]) {
+        group(transform, () => {
+          cord(`M7 9 Q${mid*.54} 17 ${mid-13} 12`, 1.64, 4.1, .72);
+          pen("M7 9 Q6.6 36 7.5 44 M7 9l-3 -3 M7 10l-4 1 M7 9l-.7 -4", .82, .78);
+          pen(`M7 ${b-31} Q6.5 ${b-16} 7 ${b-2}`, .73, .77);
+        });
+      }
+      group(`translate(${mid} 12) rotate(-6)`, () => {
+        cord("M1 -3.9 C-2 -10 -13 -7 -13 0 C-13 9 -1.5 10 1.4 3.4 Q2.7 1 2 -1", 1.37, 3.8, .74);
+        cord("M-1 3.9 C2 10 13 7 13 0 C13 -9 1.5 -10 -1.4 -3.4 Q-2.7 -1 -2 1", 1.37, 3.8, .74);
+        pen("M-15 -2l1 4 M-16.7 -2l1 4 M15 -2l-1 4 M16.6 -2l-1 4", .94);
+      });
+      cord(`M7 ${b-2} Q${mid} ${b+1} ${w-7} ${b-2}`, 1.55, 4.4, .69);
+      pen(`M3 ${b}l4 -2 -3 -2 M${w-3} ${b}l-4 -2 3 -2`, .81);
     }
   }
   return { decorate, disconnect: () => observer.disconnect() };

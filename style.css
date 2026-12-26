@@ -134,6 +134,8 @@ h3 {color:var(--bronze);font-weight:500;margin-bottom:6px}
 .note[data-border=corner] {padding-block:32px}
 .note[data-border=ribbon] {padding-block:33px 20px}
 .note[data-border=heart] {padding-bottom:30px}
+.note[data-border=arch] {padding-block:34px 20px}
+.note[data-border=rings] {padding-block:30px 21px}
 .note-actions {display:flex;flex-wrap:wrap;justify-content:center;align-self:stretch;margin:12px 0 -6px;border-top:1px solid #7d836d55;font:500 12px/1.5 var(--sans)}
 .note-actions span {flex-basis:100%;margin-top:10px}
 .note-actions button {min-width:44px;color:var(--ink)}
@@ -242,10 +244,10 @@ form .action,#guest-toggle {width:100%;margin:0;padding:15px 8px;border-radius:4
 #guest .feedback {margin-bottom:12px}
 #guest-confirmation:not(:empty) {margin-top:14px;text-align:center;color:var(--pine);font-size:13px}
 .guest-board {margin:32px 0 10px}
-#notes {display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;align-content:start;scroll-margin-block:16px}
-#notes:not(:empty) {padding:16px 12px;background:#efe8dc}
+#notes {display:grid;grid-template-columns:1fr 1fr;gap:10cqw 36px;align-items:center;align-content:start;scroll-margin-block:16px}
+#notes:not(:empty) {padding:6cqw 20px;margin-inline:-4.75cqw;background:#efe8dc}
 @container (max-width:380px) {
-  #notes:not(:empty) {padding:14px 8px;gap:12px 9px;margin-inline:-2cqw}
+  #notes:not(:empty) {margin-inline:-6.25cqw;padding-inline:18px}
   .note {padding-inline:12px;font-size:13px}
 }
 #guest-state:not(:empty) {padding:0 8px 20px}
