@@ -19,9 +19,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="꽃다발을 건네는 신랑과 신부의 수채화가 담긴 박노성·최지현의 청첩장">
-  <link rel="stylesheet" href="style.css?v=drapes1">
+  <link rel="stylesheet" href="style.css?v=pages1">
   <script defer src="config.js?v=drapes1"></script>
-  <script defer src="app.js?v=film1"></script>
+  <script defer src="app.js?v=pages1"></script>
 </head>
 <body>
 <main>
@@ -171,6 +171,7 @@
   </section>
 
   <section id="guestbook">
+    <div data-photo="guestbookFilm" aria-label="두 사람의 추억 여섯 장면을 담은 필름 일러스트"></div>
     <div class="label">Guestbook</div>
     <h2 id="guest-title">축하 메시지</h2>
     <button id="guest-toggle" type="button" class="action" aria-expanded="false" aria-controls="guest">
@@ -197,10 +198,9 @@
     <p id="guest-confirmation" role="status"></p>
     <div class="guest-board">
       <p id="guest-state" role="status"></p>
-      <div id="notes" aria-live="polite"></div>
-      <div data-photo="guestbookFilm" aria-label="두 사람의 추억 여섯 장면을 담은 필름 일러스트"></div>
+      <div id="notes" aria-live="polite" tabindex="-1"></div>
+      <nav id="note-pages" aria-label="축하 메시지 페이지" hidden></nav>
     </div>
-    <button id="more" hidden>더 보기</button>
     <button id="refresh" hidden>새로고침</button>
   </section>
 

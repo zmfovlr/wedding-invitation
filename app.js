@@ -208,7 +208,8 @@ async function requestSheet(data) {
 }
 
 let notes = [];
-let shown = 6;
+const notesPerPage = 6;
+let notePage = 1;
 let notesRevision = 0;
 let instantGuestbook = !live;
 const guestKeys = new Map();
@@ -237,10 +238,10 @@ async function rememberGuestKey(secret) {
   saveLocal(guestKey(id), secret);
 }
 
-function updateNotes(next) {
+function updateNotes(next, page = 1) {
   notesRevision++;
   notes = next;
-  renderNotes();
+  renderNotes(page);
   guestStatus.textContent = notes.length ? "" : "아직 공개된 메시지가 없습니다.";
 }
 
@@ -281,7 +282,7 @@ function addDeleteButton(card, id, secret) {
       if (!live && !saveLocal(":notes", JSON.stringify(next)) && readLocal(":notes")) throw new Error();
       guestKeys.delete(id);
       removeLocal(guestKey(id));
-      updateNotes(next);
+      updateNotes(next, notePage);
       guestConfirmation.textContent = "축하 메시지를 삭제했습니다.";
     } catch {
       cancel.disabled = remove.disabled = false;
@@ -291,22 +292,51 @@ function addDeleteButton(card, id, secret) {
   };
 }
 
-function renderNotes() {
+function renderNotes(page = 1) {
+  const total = Math.ceil(notes.length / notesPerPage);
+  notePage = Math.max(1, Math.min(page, total));
+  const start = (notePage - 1) * notesPerPage;
   const list = $("#notes");
   list.replaceChildren();
-  notes.slice(0,shown).forEach(({name, message, id}, index) => {
+  notes.slice(start, start + notesPerPage).forEach(({name, message, id}, index) => {
     const card = document.createElement("div");
     card.className = "note";
-    const path = images.cards[index % images.cards.length];
+    const path = images.cards[(start + index) % images.cards.length];
     if (path) card.style.backgroundImage = 'url("' + path + '")';
     card.textContent = message + "\n\n— " + name;
     const secret = id && (guestKeys.get(id) || readLocal(guestKey(id)));
     if (id && (!live || secret)) addDeleteButton(card, id, secret);
     list.append(card);
   });
-  $("#more").hidden = notes.length <= shown;
+  const pages = $("#note-pages");
+  pages.replaceChildren();
+  pages.hidden = total <= 1;
+  if (pages.hidden) return;
+
+  function addPage(target, text, label) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = text;
+    button.setAttribute("aria-label", label);
+    button.setAttribute("aria-controls", "notes");
+    button.disabled = target < 1 || target > total;
+    if (target === notePage) button.setAttribute("aria-current", "page");
+    button.onclick = () => {
+      if (target === notePage) return;
+      renderNotes(target);
+      list.focus({preventScroll:true});
+      if (list.getBoundingClientRect().top < 0) list.scrollIntoView({block:"start"});
+    };
+    pages.append(button);
+  }
+  // 모바일에서도 한 줄에 들어가도록 현재 페이지 주변 번호를 최대 5개 표시합니다.
+  const first = Math.max(1, Math.min(notePage - 2, total - 4));
+  addPage(notePage - 1, "‹", "이전 페이지");
+  for (let i = first; i <= Math.min(first + 4, total); i++) {
+    addPage(i, String(i), i + "페이지");
+  }
+  addPage(notePage + 1, "›", "다음 페이지");
 }
-$("#more").onclick = () => { shown += 6; renderNotes(); };
 async function loadNotes() {
   const revision = notesRevision;
   $("#refresh").disabled = true;
@@ -316,7 +346,7 @@ async function loadNotes() {
     if (revision !== notesRevision) return;
     if (!Array.isArray(result.notes)) throw new Error();
     if (!guestToggle.disabled) setGuestMode(result.guestbookVersion === 2);
-    updateNotes(result.notes);
+    updateNotes(result.notes, notePage);
   } catch {
     if (revision !== notesRevision) return;
     guestStatus.textContent = "메시지를 불러오지 못했습니다. 다시 시도해 주세요.";

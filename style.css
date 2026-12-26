@@ -169,7 +169,7 @@ input[type=radio] {width:18px;height:18px;margin:0}
 [hidden] {display:none!important}
 .feedback,#guest-state {font-size:13px;color:var(--pine);line-height:1.6}
 .feedback:empty {display:none}
-#more,#refresh {font-size:13px;color:var(--pine);margin:0 10px}
+#refresh {font-size:13px;color:var(--pine);margin:0 10px}
 button:disabled {cursor:wait;opacity:.65}
 #status:not(:empty) {width:max-content;max-width:92vw;white-space:normal;text-align:center}
 
@@ -237,11 +237,16 @@ form .action,#guest-toggle {width:100%;margin:0;padding:15px 8px;border-radius:4
 #guest .feedback {margin-bottom:12px}
 #guest-confirmation:not(:empty) {margin-top:14px;text-align:center;color:var(--pine);font-size:13px}
 .guest-board {margin:32px 0 10px}
-#notes {display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+#notes {display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start;scroll-margin-block:16px}
 #notes:not(:empty) {padding:24px 14px;background:var(--ivory);box-shadow:0 6px 20px #493d2c20}
 #guest-state:not(:empty) {padding:0 8px 20px}
-#notes:not(:empty) + [data-photo=guestbookFilm] {margin-top:28px}
-[data-photo=guestbookFilm] {aspect-ratio:3/2;background:none;box-shadow:none}
+#note-pages {margin:20px auto 0;justify-content:center;gap:0;letter-spacing:0}
+#note-pages button {flex:0 1 44px;min-width:0;font:400 16px/1 Georgia,serif;font-variant-numeric:tabular-nums}
+#note-pages button:is(:first-child,:last-child) {font-size:25px}
+#note-pages button:disabled {opacity:.32;cursor:default}
+#note-pages [aria-current] {background:radial-gradient(circle,var(--sage-button) 16px,transparent 17px);color:var(--linen)}
+#guestbook {padding-top:48px}
+[data-photo=guestbookFilm] {aspect-ratio:3/2;background:none;box-shadow:none;margin-bottom:42px}
 [data-photo=guestbookFilm] img {object-fit:contain;filter:drop-shadow(0 4px 6px #493d2c1a)}
 
 /* Save the Date 아래 달력과 카운트다운 */
