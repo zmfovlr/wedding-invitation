@@ -51,19 +51,20 @@ img {width:100%;display:block}
 [data-photo]:has(img) {box-shadow:none;background:none}
 [data-photo] img {height:100%;object-fit:cover;position:absolute;inset:0}
 [data-art=top] {width:100%;top:-3cqw;z-index:3}
-.cover-scene {position:relative;isolation:isolate}
-[data-art=curtain] {inset:-2% 5% -4%;filter:drop-shadow(0 3px 3px #52392018)}
+.cover-scene {position:relative;isolation:isolate;padding-top:20cqw}
+[data-art=curtain] {inset:-6.8% -5.3% -4%;filter:drop-shadow(0 3px 3px #52392018)}
 [data-art=curtain] img {height:100%}
-[data-art=curtain] img[src*="cover-curtains.png"] {
-  -webkit-mask:url("images/cover-curtains-mask.svg") center/100% 100% no-repeat;
-  mask:url("images/cover-curtains-mask.svg") center/100% 100% no-repeat;
+[data-art=curtain] img[src*="ivory-drapes.png"] {
+  -webkit-mask:url("images/ivory-drapes-mask.svg") center/100% 100% no-repeat;
+  mask:url("images/ivory-drapes-mask.svg") center/100% 100% no-repeat;
 }
 @supports not ((mask-image:url("")) or (-webkit-mask-image:url(""))) {
-  [data-art=curtain] img[src*="cover-curtains.png"] {display:none}
+  [data-art=curtain] img[src*="ivory-drapes.png"] {display:none}
 }
-.stage {position:relative;padding-top:10cqw}
+.stage {position:relative}
 header {padding-bottom:50px}
-header .label {color:var(--pine);font-size:min(3.08cqw,12px);letter-spacing:.45em}
+header .label {color:var(--pine);font-size:min(3cqw,12px);letter-spacing:.32em;gap:2cqw}
+header .label::before,header .label::after {width:3cqw}
 .welcome {margin:2cqw 0 5cqw;color:var(--bronze);font:italic 400 min(3.08cqw,12px)/1.5 var(--italic);letter-spacing:.3em}
 [data-photo=cover] {width:70.4%;margin:auto;aspect-ratio:2/3}
 :is([data-photo=cover],[data-photo=couple],[data-photo=thanks]) img {object-fit:contain;filter:drop-shadow(0 5px 8px #52392014)}
