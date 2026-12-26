@@ -9,7 +9,7 @@ const images = {
   curtain: "",          // 양옆 커튼 (투명 PNG, 1:1)
   cover: "images/cover.webp?v=portraits1",      // 표지 (2:3, 제목 아래)
   date: "",             // 날짜 카드 전체 (7:10, 설정 시 날짜 텍스트 대체)
-  dateFrame: "images/date-frame.webp?v=sage1", // 날짜 카드 바탕
+  dateFrame: "images/date-frame-lace.webp", // 날짜 카드 바탕
   rings: "images/rings.webp?v=sage1", // 계좌 안내 장식
   dove: "",             // 날짜 카드 왼쪽 위
   bouquet: "",          // 날짜 카드 오른쪽 아래
