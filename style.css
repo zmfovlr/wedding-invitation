@@ -286,33 +286,27 @@ form .action,#guest-toggle {width:100%;margin:0;padding:15px 8px;border-radius:4
 /* 하단 참석 회신 안내 */
 #rsvp-reminder {
   position:fixed;z-index:5;left:50%;transform:translateX(-50%);
-  bottom:calc(14px + env(safe-area-inset-bottom,0px));
-  width:min(92%,420px);display:grid;grid-template-columns:23% 1fr;
-  filter:drop-shadow(0 5px 10px #382c1e40);text-align:center;
-}
-.ticket-date,.ticket-reply {
-  /* 절취선 양 끝을 반원으로 오려 뒤쪽 사진이 보이게 합니다. */
-  --notches:radial-gradient(circle at var(--cut) top,transparent 7px,#000 8px) top/100% 52% no-repeat,
-    radial-gradient(circle at var(--cut) bottom,transparent 7px,#000 8px) bottom/100% 52% no-repeat;
-  -webkit-mask:var(--notches);mask:var(--notches);
+  bottom:calc(17px + env(safe-area-inset-bottom,0px));
+  width:min(92%,420px);min-height:76px;display:flex;align-items:center;
+  background:#fffbf3;color:var(--pine);border-radius:7px;
+  box-shadow:0 4px 16px #392b1c2b,0 1px 3px #392b1c12;
 }
 .ticket-date {
-  --cut:100%;border-radius:8px 0 0 8px;display:grid;align-content:center;
-  background:linear-gradient(135deg,#69785c,var(--pine));color:#fff2d9;
-  font:500 10px/1.4 var(--sans);letter-spacing:.25em;
+  width:21%;display:flex;flex-direction:column;align-items:center;
+  border-right:1px solid #c9cbb9;padding-top:1px;color:var(--sage-button);
+  font:500 10px/1.2 var(--sans);letter-spacing:.22em;
 }
-.ticket-date b {font:italic 500 45px/1 var(--italic);letter-spacing:-1px;padding:0 4px 9px 0}
-.ticket-reply {
-  --cut:0%;border-radius:0 8px 8px 0;border-left:1px dashed var(--sage);
-  background:linear-gradient(110deg,var(--linen),var(--ivory));padding:15px 0 13px;
-}
-#reminder-title {margin:0 0 10px;padding:0 34px;font-size:clamp(15px,4.5vw,19px);letter-spacing:0}
+.ticket-date b {font:italic 500 35px/.87 var(--italic);letter-spacing:0;padding:0 4px 7px 0}
+.ticket-reply {flex:1;padding:11px 0 6px min(5vw,23px)}
+#reminder-title {margin:0;font:400 clamp(14px,4.1vw,17px)/1.5 var(--serif);letter-spacing:-.015em}
 .ticket-reply a {
-  display:grid;place-items:center;margin:auto;width:80%;min-height:44px;border-radius:5px;
-  background:var(--sage-button);color:var(--linen);font:500 14px/1.4 var(--sans);
+  display:grid;place-items:center;margin-top:2px;width:clamp(78px,22vw,94px);min-height:44px;
+  /* 작은 버튼 위아래까지 터치할 수 있게 합니다. */
+  border-block:5px solid transparent;border-radius:0;background:var(--sage-button) padding-box;
+  color:#fffdf7;font:500 clamp(13px,3.55vw,15px) var(--sans);
 }
-#reminder-close {position:absolute;right:0;top:0;display:grid;place-items:center;width:44px;height:44px;color:var(--sage-button)}
-#reminder-close svg {fill:none;stroke:currentColor;stroke-width:1.25}
+#reminder-close {align-self:flex-start;display:grid;place-items:center;flex:0 0 44px;height:44px}
+#reminder-close svg {fill:none;stroke:currentColor;stroke-width:1.4}
 #status:not(:empty) + #rsvp-reminder {visibility:hidden}
 @media (prefers-reduced-motion:no-preference) {
   #rsvp-reminder {animation:reveal-reminder .28s ease-out}
