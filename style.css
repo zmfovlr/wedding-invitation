@@ -52,13 +52,13 @@ img {width:100%;display:block}
 [data-photo] img {height:100%;object-fit:cover;position:absolute;inset:0}
 [data-art=top] {width:100%;top:-3cqw;z-index:3}
 [data-art=curtain] {width:120%;left:-10%;top:0}
-.stage {position:relative}
+.stage {position:relative;padding-top:10cqw}
 header {padding-bottom:50px}
-header .label {color:var(--pine);font-size:3cqw;letter-spacing:.41em}
-header .label::before,header .label::after {display:none}
-.welcome {font:italic 400 min(3.08cqw,12px)/1.5 var(--italic);letter-spacing:.3em}
-[data-photo=cover] {width:100%;aspect-ratio:4/5;mask-image:linear-gradient(black 89%,transparent)}
-.intro {font-size:12px;line-height:2;letter-spacing:.35em;margin:24px 0;color:var(--muted)}
+header .label {color:var(--pine);font-size:min(3.08cqw,12px);letter-spacing:.45em}
+.welcome {margin:2cqw 0 5cqw;color:var(--bronze);font:italic 400 min(3.08cqw,12px)/1.5 var(--italic);letter-spacing:.3em}
+[data-photo=cover] {width:88%;margin:auto;aspect-ratio:2/3}
+:is([data-photo=cover],[data-photo=couple],[data-photo=thanks]) img {object-fit:contain;filter:drop-shadow(0 5px 8px #52392014)}
+.intro {font-size:12px;line-height:2;letter-spacing:.35em;margin:7cqw 0 24px;color:var(--muted)}
 h1 {color:var(--pine);font-size:26px;letter-spacing:.15em;padding-left:.15em;line-height:1.5}
 h1 i {display:block;font:italic 400 12px/1.5 var(--italic);letter-spacing:.16px;margin:10px 0;color:var(--rose-ink)}
 .date {margin:12cqw auto 6cqw;width:68%}
@@ -78,7 +78,7 @@ h1 i {display:block;font:italic 400 12px/1.5 var(--italic);letter-spacing:.16px;
 .couple b,.location strong {font-weight:500}
 .rsvp p,.location {font-size:13px;line-height:2}
 #accounts>p {font-size:12px}
-[data-photo=couple] {width:68%;aspect-ratio:1;margin:auto;background-color:#f0e8db12;box-shadow:inset 0 0 0 1px #e2c9a644}
+[data-photo=couple] {width:100%;aspect-ratio:1439/1757;margin:auto}
 [data-art=candle] {right:-4%;top:38%;width:26%}
 [data-art=flowers] {bottom:-5%;left:-7%;width:30%}
 [data-art=table] {bottom:-10%;right:-5%;width:36%}
@@ -123,7 +123,7 @@ h3 {color:var(--bronze);font-weight:500;margin-bottom:6px}
 footer em {font-style:normal;letter-spacing:min(.9cqw,4px);font-size:10px}
 footer i {font:italic 400 11px var(--italic)}
 footer {background:var(--ivory);color:var(--pine);border-top:1px solid var(--champagne)}
-[data-photo=thanks] {width:72%;aspect-ratio:1;margin:0 auto 44px}
+[data-photo=thanks] {width:94%;aspect-ratio:1334/1179;margin:0 auto 44px}
 footer h2 {line-height:39px;letter-spacing:.16px;margin:0 0 44px}
 footer p {margin:18px 0 40px;font-size:16px;letter-spacing:.2em;line-height:24px;}
 fieldset {border:0;padding:0}
@@ -133,18 +133,13 @@ input,textarea {display:block;padding:10px;font:16px var(--sans);width:100%;bord
 input[type=radio] {width:18px;height:18px;margin:0}
 #status:not(:empty) {position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--pine);color:var(--linen);padding:10px 18px;white-space:nowrap;font-size:13px}
 
-/* 표지와 날짜 카드 */
-.stage .label,.welcome {position:absolute;z-index:1;width:100%;margin:0;color:var(--pine)}
-.stage .label {top:15.8cqw;font-size:min(3.08cqw,12px);letter-spacing:.5em}
-.welcome {top:22.5cqw}
-.intro {margin-top:12px}
+/* 날짜 카드 */
 .date[style]:not(:has([data-photo=date] img)) {background-size:100% 100%;box-shadow:0 14px 28px #493d2c2e}
 .date[style] [data-photo=date]:not(:has(img)) {background:none;aspect-ratio:2/3;outline:0;box-shadow:none}
 .date em {color:#f6e0bb}
 .date time {letter-spacing:.07em}
 #invitation {background-blend-mode:soft-light;background-color:#58634d}
 #invitation .couple {margin:48px 0 36px}
-[data-photo=couple]:has(img) {overflow:hidden;border-radius:42% 42% 4px 4px;outline:1px solid var(--champagne);outline-offset:5px;box-shadow:0 10px 32px #20271966}
 #moments {background-color:var(--ivory);background-size:100% 100%}
 .gallery {margin-inline:3cqw;gap:42px 22px}
 .gallery div {outline:6px solid var(--linen);box-shadow:0 8px 20px #4b3c2c4d}
@@ -156,7 +151,6 @@ input[type=radio] {width:18px;height:18px;margin:0}
 [data-photo=venue]:has(img) {aspect-ratio:1;mask-image:radial-gradient(ellipse closest-side,#000 74%,transparent 101%);margin:26px 0}
 [data-art=rings] {position:relative;width:54%;margin:0 auto 28px;mix-blend-mode:multiply;mask-image:radial-gradient(closest-side,black 70%,transparent)}
 [data-art=rings]:empty {display:none}
-[data-photo=thanks]:has(img) {mix-blend-mode:multiply;mask-image:radial-gradient(closest-side,black 92%,transparent)}
 #accounts {padding-top:36px}
 
 .trap {position:absolute;left:-10000px;width:1px;height:1px}
